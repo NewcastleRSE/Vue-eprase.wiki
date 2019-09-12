@@ -1,0 +1,1 @@
+QA deployments of ePRaSE are done using Circle CI onto the Azure Cloud
