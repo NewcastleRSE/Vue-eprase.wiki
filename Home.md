@@ -3,8 +3,8 @@
 The ePrescribing Risk and Safety Evaluation tool (ePRaSE) is designed to evaluate ePrescription services, in order to determine their usefulness and to encourage the correct use of these systems and deliver improved patient outcomes.
 
 ## Developer(s)
-[Mike Simpson](https://github.com/mdsimpson42)
-[Rebecca Osselton](https://github.com/rosselton)
+[Mike Simpson](https://github.com/mdsimpson42)  
+[Rebecca Osselton](https://github.com/rosselton)  
 [Kate Court](https://github.com/KateCourt)  
 [Mark Turner](https://github.com/markdturner)  
 
