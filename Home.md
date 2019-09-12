@@ -15,9 +15,3 @@ Andrew Heed - Andrew.Heed@nuth.nhs.uk
 
 School of Pharmacy:  
 [Jude Heed](https://www.ncl.ac.uk/pharmacy/staff/profile/judeheed.html#background)
-
-# Documentation
-
-1. System Architecture
-2. QA Deployment
-3. Production Deployment
