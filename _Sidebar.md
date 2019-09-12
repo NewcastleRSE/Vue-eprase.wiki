@@ -1,6 +1,6 @@
 1. [Overview](https://github.com/NewcastleRSE/Vue-eprase/wiki)
 2. [System Architecture](https://github.com/NewcastleRSE/Vue-eprase/wiki/System-Architecture)
 3. [Development Environment](https://github.com/NewcastleRSE/Vue-eprase/wiki/Development-Environment)
-4. [QA Deployment](https://github.com/NewcastleRSE/Vue-eprase/wiki/QA-Deployment)
+4. [QA Environment](https://github.com/NewcastleRSE/Vue-eprase/wiki/QA-Environment)
 5. [Production Environment](https://github.com/NewcastleRSE/Vue-eprase/wiki/Production-Environment)
 6. [FAQ](https://github.com/NewcastleRSE/Vue-eprase/wiki/FAQ)
