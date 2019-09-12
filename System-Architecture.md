@@ -7,4 +7,4 @@ The server handles users and the assessments they complete and save. It is based
 
 ![Data Model](https://github.com/NewcastleRSE/ePRaSE-server/raw/master/ePRaSE-data-model.jpeg)
 
-![Data Flow](https://github.com/NewcastleRSE/ePRAS-server/raw/dev/ePRaSE-data-flow.jpeg)
+![Data Flow](https://github.com/NewcastleRSE/ePRASE-server/raw/dev/ePRaSE-data-flow.jpeg)
