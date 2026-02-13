@@ -1,51 +1,143 @@
-The production server is managed and maintained by a third-party NHS services provider - SCC. The server is accessible only within HSCN, the NHS national digital network.
+## Production environment
 
-Access has been provided for Mark Turner and Rebecca Osselton, all other users will not be able to connect.
+The production server is managed by Newcastle Hospitals IT Service. It is running a RHEL10 (Red Hat Enterprise Linux 10) operating system.cauterised
 
-Full connection setup details are provided by SCC, but once setup is complete the steps are as follows.
+### Access
 
-1. Open the Secure Pulse app and enter your email address
-2. Open the RSA Token app on your phone and enter your four-digit PIN number
-3. Enter the randomly generated token created by the app into the Secure Pulse login screen
-4. Click connect and wait for Secure Pulse to confirm the connection attempt
+Access is primarily through NUTH laptops, going through the Secret Server system. [https://nuth-secretserver.nuth.nhs.uk/login.aspx](https://nuth-secretserver.nuth.nhs.uk/login.aspx)
 
-When connected your machine appears on HSCN and is therefore disconnected from the outside world - including access to internet services. Be prepared for this by opening any websites or guides in advanced of creating a connection.
 
-To connect to the production server, open a new command-line shell and use the following connection string.
-```
-ssh <scc-username>@192.168.241.18
-```
-Authentication is done via a password, which is unique to each user and provided during setup by SCC.
+![Secret-server.png](Images/Secret-server.png)
 
-Once connected, elevate your user privileges by running `sudo -i`. This then prompts for your user password, which is the same as the one used for the SSH connection.
+Once logged in with the correct credentials, the user sees a link to the production server `nuth-vas353-rmx`. 
 
-Once running as the root user change directory to using
+
+![nuth-vas353.png](Images/nuth-vas353.png)
+
+Clicking on this link gives access to a PuTTy launcher application which opens a terminal to the server `nuth-vas353-rmx@nuth-vas353`. 
+
+![terminal.png](Images/terminal.png)
+
+
+From here change directory to the eprase folder.
 
 ```
 cd /eprase
 ```
-### Database Backups
 
-You can execute arbitrary commands against a running docker container, this is useful for running database backups without having to bash into the container. The first step is to identify the docker container ID using
+NB: the NUTH laptop must be connected to the Newcastle University network and show NUTH-AOV under the network settings.
 
-```
-docker ps -a
-```
-Once you have an ID you can backup the database using
+![networks.png](Images/networks.png)
 
-```
-docker exec -t <container-ID> pg_dumpall -c -U eprase > dump_<date>.sql
-```
-### Database Commands
 
-To interact more dynamically with the database you need to bash into the container and open a Postgres shell. To bash into the container use
+### File structure
 
 ```
-docker-compose exec database bash
-```
-This opens a commandline shell inside the database container, but not inside the database itself. To do that, run
+eprase
+    - .env
+    - docker-compose.yml
+    - nginx
+        - Dockerfile
+        - conf.d
+            - strapi.conf
+            - upstream.conf            
+        - ssl
+            - nuth.nhs.uk_ssl_certificate.cer
+            - nuth.nhs.uk_ssl_certificate.key
 
 ```
-psql -U eprase
+
+
+For the application to run succesfully the files and sub-directories must have the same owner and group settings (nuth-vas353-rmx). These can be configured with the CHOWN and CHMOD commands.
+
+![File-owner-groups.png](Images/File-owner-groups.png)
+
+
+#### docker-compose.yml
+
 ```
-This connects to the running eprase database using the eprase user. For a full list of available psql shell commands consult the [offical documentation](https://www.postgresql.org/docs/current/app-psql.html)
+services:
+  nginx:
+    restart: always
+    container_name: nginx
+    build: ./nginx
+    ports:
+      - "80:80".      
+      - "443:443"
+    depends_on:
+      - client
+      - api
+    networks:
+     - api
+     - public
+    volumes:
+     - ./nginx/conf.d:/etc/nginx/conf.d
+     - ./nginx/ssl:/etc/nginx/ssl
+  client:
+    restart: unless-stopped
+    container_name: client
+    image: epraseregistry.azurecr.io/eprase-client:$CLIENT_VERSION
+    networks:
+      public:
+    ports:
+      - "8080:80"
+    tty: true
+    depends_on:
+      - api
+  api:
+    restart: unless-stopped
+    container_name: api
+    image: epraseregistry.azurecr.io/eprase-strapi:$API_VERSION
+    networks:
+      api:
+      public:
+    depends_on:
+     - database
+    env_file:
+      - .env
+    ports:
+      - "1337:1337"
+  database:
+    container_name: database
+    image: postgres:17-bullseye
+    ports:
+     - "5432:5432"
+    volumes:
+     - eprase-data:/var/lib/postgresql/data
+    env_file:
+     - .env
+    networks:
+      api:
+    restart: unless-stopped
+volumes:
+
+  eprase-data:
+networks:
+  api:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 193.168.12.0/25
+          gateway: 193.168.12.1
+  public:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 193.168.12.128/25
+          gateway: 193.168.12.129
+``` 
+
+The docker-compose.yml sets up 4 containers : nginx, client, api and database. 
+
+Nginx handles the routing between the containers and external requests. It works with port 80 (http) and port 443 (https) for external connections. There are 2 networks created `api` and `public`. Nginx and api sit in both networks, client only in public, and database only in api network.
+
+The containers are configure to restart automatically unless stopped manually by a docker command. The nginx container is slightly different in that it is set to `restart : always`, however this can be changed to `restart : no` if it errors for any reason and starts to loop indefinitely.
+
+In this production environment, it was necessary to set network ranges on the docker networks which have been done using the config: subnet and gateway instructions. The set IP ranges ensure that the api and public networks don't run in overlapping IP address spaces. 
+
+
+![docker-nginx-architecture-prod.png](Images/docker-nginx-architecture-prod.png)
+
+
