@@ -1,0 +1,143 @@
+## Development Environment
+
+The application consists of a Vue front-end (client) and Strapi backend. The usual method of running the application locally is to run the client run separately from the backend which is Dockerised and run in a containing directory. Not all the files are hosted on GitHub however. Vue-eprase can be pulled from GitHub at :[https://github.com/NewcastleRSE/Vue-eprase](https://github.com/NewcastleRSE/Vue-eprase) as can the contents of the eprase-strapi-backend directory, [https://github.com/NewcastleRSE/epraseStrapiStagingProd](https://github.com/NewcastleRSE/epraseStrapiStagingProd). The latter repository will need to be renamed 'eprase-strapi-backend'.
+
+The 'database' and 'pgadmin' directories (and containing files) need to be created manually.
+
+
+### Example file structure :
+
+'Eprase2' is the containing directory for the whole backend infrastructure.
+
+```
+- code
+    - vue-eprase (repo)
+    - Eprase2
+        - .env
+        - database
+            - Dockerfile
+        - docker-compose.yml
+        - eprase-strapi-backend (repo)
+        - pgadmin
+            - Dockerfile
+            - pgpass
+            - servers.json
+```
+
+
+The 'database' Dockerfile has very simple content:
+
+```
+FROM postgres:17
+```
+
+The 'pgadmin' folder has 3 files
+
+#### Dockerfile
+
+```
+FROM dpage/pgadmin4:latest
+
+USER root
+
+WORKDIR /
+COPY pgpass .
+RUN chmod 600 pgpass
+
+WORKDIR /pgadmin4
+COPY servers.json .
+
+EXPOSE 80
+
+CMD ["dpage/pgadmin4"]%
+```
+
+#### pgpass & servers.json
+
+Both files contain sensitive content in the form of DB credentials and should be obtained from the RSE Eprase project team.
+
+#### .env
+
+There also needs to be an .env file created with the following environment variables set. Contact a member of the RSE Eprase team for example values.
+
+```
+HOST=0.0.0.0
+PORT=1337
+NODE_ENV=development
+IS_STAGING=false
+APP_KEYS=""
+API_TOKEN_SALT=""
+ADMIN_JWT_SECRET=""
+TRANSFER_TOKEN_SALT=""
+JWT_SECRET=""
+DATABASE_HOST=
+DATABASE_PORT=
+DATABASE_NAME=
+DATABASE_USERNAME=
+DATABASE_PASSWORD=
+DATABASE_SSL=
+# Only used if above value true
+DATABASE_SSL_KEY=tobemodified
+DATABASE_SSL_CERT=tobemodified
+DATABASE_SSL_CA=tobemodified
+DATABASE_SSL_CAPATH=tobemodified
+DATABASE_SSL_CIPHER=tobemodified
+DATABASE_SSL_REJECT_UNAUTHORIZED=tobemodified
+DATABASE_SCHEMA=public
+# Postgres
+POSTGRES_USER=
+POSTGRES_PASSWORD=
+POSTGRES_DB=
+# pgAdmini
+PGADMIN_DEFAULT_EMAIL=
+PGADMIN_DEFAULT_PASSWORD=
+PGADMIN_CONFIG_SERVER_MODE=
+PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED=
+# Open/close the tool
+APP_OPEN=true
+SUPERUSER_NAME=""
+SUPERUSER_EMAIL=
+SUPERUSER_USERNAME=
+SUPERUSER_PASSWORD=
+EDITOR1_PASSWORD=
+EDITOR2_PASSWORD=
+```
+
+### Running the frontend application
+
+Required: `Node.js` must be installed and `Docker`.
+
+Once in the directory root, the Vue client can be started by the following commands:
+
+```
+# install dependencies
+npm install
+
+# serve with hot reload at localhost:8080
+npm run dev
+```
+
+### Running the backend application
+
+Firstly the application must be built using docker compose. This will create a version of Strapi with a clean database. 
+
+```
+docker compose build
+```
+
+Then get the containers running:
+
+```
+docker compose up -d
+```
+
+A clean dataset in the form of a Strapi import file must be copied from a local location into the server container `opt/app` directory. The version number of Strapi is important and must match the version of strapi running inside the container, otherwise the import will fail. This file import runs core data into the application that is needed for the user registration to work properly.
+
+```
+docker cp eprase-strapi-backend/eprase_clean.tar.gz eprase2-server-1:/opt/app
+```
+
+![strapi-import.png](Images/strapi-import.png)
+
+
+
