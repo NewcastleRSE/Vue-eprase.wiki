@@ -7,7 +7,7 @@ The production server is managed by Newcastle Hospitals IT Service. It is runnin
 Access is primarily through NUTH laptops, going through the Secret Server system. [https://nuth-secretserver.nuth.nhs.uk/login.aspx](https://nuth-secretserver.nuth.nhs.uk/login.aspx)
 
 
-<img src="Images/Secret-server.png" width="300">
+<img src="Images/Secret-server.png" width="500">
 
 Once logged in with the correct credentials, the user sees a link to the production server `nuth-vas353-rmx`. 
 
@@ -28,7 +28,7 @@ cd /eprase
 NB: the NUTH laptop must be connected to the Newcastle University network and show NUTH-AOV under the network settings.
 
 
-<img src="Images/networks.png" width="200">
+<img src="Images/networks.png" width="250">
 
 
 ### File structure
