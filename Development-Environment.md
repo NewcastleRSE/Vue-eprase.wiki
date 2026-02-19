@@ -131,13 +131,74 @@ Then get the containers running:
 docker compose up -d
 ```
 
+![Docker-up.png](Images/Docker-up.png)
+
+
 A clean dataset in the form of a Strapi import file must be copied from a local location into the server container `opt/app` directory. The version number of Strapi is important and must match the version of strapi running inside the container, otherwise the import will fail. This file import runs core data into the application that is needed for the user registration to work properly.
 
 ```
 docker cp eprase-strapi-backend/eprase_clean.tar.gz eprase2-server-1:/opt/app
 ```
 
+The import should run successfully as shown below:
+
 ![strapi-import.png](Images/strapi-import.png)
 
+The tables populated by the import are also listed in the output generated.
+
+![strapi-import-tables.png](Images/strapi-import-tables.png)
 
 
+NB EDITS required?
+
+Once the database has been populated, it is necessary to bring the containers down and edit some of the code in the eprase-strapi-backend repository (index.ts) The lines below can be uncommented.
+
+```
+await createReporterRoleAndUsers()
+
+await createSuperAdmin()
+userWebhooks()
+```
+
+### Check the application is running
+
+#### PgAdmin
+
+You can check the database directly  and data tables via the pgadmin interface. (Not available in production).
+
+http://localhost:8000/
+
+In the Object Explorer view expand - Servers -> ePRaSE -> Databases -> eprase -> Schemas -> public -> tables to see whether dtaa has been imported correctly.
+
+![pgadmin.png](Images/pgadmin.png)
+
+
+#### Strapi admin portal
+
+http://localhost:1337
+
+If the admin users have been imported correctly the link above will redirect to http://localhost:1337/admin/auth/login and load with a login screen. 
+
+![strapi-login-screen.png](Images/strapi-login-screen.png)
+
+If a register page is displayed, the superadmin user has not been created correctly in the database and the set-up needs to be checked.
+
+#### Vue client
+
+The client webserver is brought up by the command
+
+```
+npm run dev
+```
+
+The build output shows the application port location on localhost. In this example, `http:\\localhost:8084`.
+
+![eprase-client-build-output.png](Images/eprase-client-build-output.png)
+
+Loading the app in the browser should show the following welcome page. This may vary slightly depending upon some of the environment varaibles set in the backend. If the app is 'closed' then a closed banner will show instead.
+
+![eprase-welcome.png](Images/eprase-welcome.png)
+
+To test whether the client is successfully connected to the Strapi back end, the best method is to click the register link and check to see whether a list of institutions appear in the 'Your NHS Trust' select drop down menu. As a caution, a hard load refresh may be needed to show the true state of the app.
+
+![eprase-register.png](Images/eprase-register.png)
