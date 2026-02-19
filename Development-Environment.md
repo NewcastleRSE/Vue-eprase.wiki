@@ -103,20 +103,6 @@ EDITOR1_PASSWORD=
 EDITOR2_PASSWORD=
 ```
 
-### Running the frontend application
-
-Required: `Node.js` must be installed and `Docker`.
-
-Once in the directory root, the Vue client can be started by the following commands:
-
-```
-# install dependencies
-npm install
-
-# serve with hot reload at localhost:8080
-npm run dev
-```
-
 ### Running the backend application
 
 Firstly the application must be built using docker compose. This will create a version of Strapi with a clean database. 
@@ -130,6 +116,8 @@ Then get the containers running:
 ```
 docker compose up -d
 ```
+
+The output should look similar to the image below showing the port mappings and other information.
 
 ![Docker-up.png](Images/Docker-up.png)
 
@@ -146,7 +134,7 @@ The import should run successfully as shown below:
 
 The tables populated by the import are also listed in the output generated.
 
-![strapi-import-tables.png](Images/strapi-import-tables.png)
+![strapi-import-tables.png](Images/Strapi-import-tables.png)
 
 
 NB EDITS required?
@@ -160,7 +148,7 @@ await createSuperAdmin()
 userWebhooks()
 ```
 
-### Check the application is running
+### Check the backend application is running
 
 #### PgAdmin
 
@@ -183,11 +171,20 @@ If the admin users have been imported correctly the link above will redirect to 
 
 If a register page is displayed, the superadmin user has not been created correctly in the database and the set-up needs to be checked.
 
+
+### Running the frontend application
+
+Required: `Node.js` must be installed and `Docker`.
+
 #### Vue client
 
-The client webserver is brought up by the command
+Vue requires a node_modules folder to be created as this is not stored on GitHub.
+The command `npm install` will build a node_modules directory with the dependencies specified in the package.json files.
+
+Once in the directory root, the Vue client can be started by the following commands:
 
 ```
+# web server runs with hot reload 
 npm run dev
 ```
 
@@ -195,7 +192,7 @@ The build output shows the application port location on localhost. In this examp
 
 ![eprase-client-build-output.png](Images/eprase-client-build-output.png)
 
-Loading the app in the browser should show the following welcome page. This may vary slightly depending upon some of the environment varaibles set in the backend. If the app is 'closed' then a closed banner will show instead.
+Loading the app in the browser should show the following welcome page. This may vary slightly depending upon some of the environment variables set in the backend. If the app is 'closed' then a closed banner will show instead.
 
 ![eprase-welcome.png](Images/Eprase-welcome.png)
 

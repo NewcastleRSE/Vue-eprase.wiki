@@ -16,7 +16,7 @@ https://eprase.nuth.nhs.uk/strapi
 
 #### Strapi headless CMS
 
-Collection types are created through using the Content-Type builder and then data can be entered directly through the admin Content-Manager. This builds the table DB structure and fills field contents within the associated Db application dynamically. In this case Postgres DB.
+Collection types are created through using the Content-Type builder and then data can be entered directly through the admin Content-Manager. This builds the table DB structure and fills field contents within the associated DB application dynamically. In this case Postgres DB.
 
 Steph and Ellie have 'editor' roles in the system which allow them to enter data but not change table structures.
 
@@ -98,5 +98,5 @@ jobs:
           buildargs: TARGET
 ```
 
-NB: GitHub action scripts need to be updated occasionally, as build will eventually fail. Latest version viewable at : [https://github.com/elgohr/Publish-Docker-Github-Action](https://github.com/elgohr/Publish-Docker-Github-Action)
+NB: GitHub action scripts need to be updated occasionally, as builds will eventually fail. Latest version viewable at : [https://github.com/elgohr/Publish-Docker-Github-Action](https://github.com/elgohr/Publish-Docker-Github-Action)
 
