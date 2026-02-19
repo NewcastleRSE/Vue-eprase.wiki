@@ -135,7 +135,7 @@ The import should run successfully as shown below:
 The tables populated by the import are also listed in the output generated.
 
 
-<img src="Images/Strapi-import-tables.png" width="250">
+<img src="Images/Strapi-import-tables.png" width="350">
 
 
 NB EDITS required?
