@@ -7,7 +7,7 @@ The QA or staging environment is a dedicated Azure VM `eprase-staging`, part of 
 Access to the VM is through a terminal and ssh using a private key. The application is hosted on the server through the domain `https:eprase.ncldata.dev`. This is a sub-domain administered by the RSE team through Cloudflare. The IP of the server is 172.187.168.56 and the domain is configured for public access.
 
 
-#### connect via SSH
+#### Connect via SSH
 
 The main key used for connection is eprase-staging_key.pem, this must be supplied when accessing the server. The user account is 'staginguser'.
 

@@ -1,13 +1,13 @@
 ## Production environment
 
-The production server is managed by Newcastle Hospitals IT Service. It is running a RHEL10 (Red Hat Enterprise Linux 10) operating system.cauterised
+The production server is managed by Newcastle Hospitals IT Service. It is running a RHEL10 (Red Hat Enterprise Linux 10) operating system.
 
 ### Access
 
 Access is primarily through NUTH laptops, going through the Secret Server system. [https://nuth-secretserver.nuth.nhs.uk/login.aspx](https://nuth-secretserver.nuth.nhs.uk/login.aspx)
 
 
-![Secret-server.png](Images/Secret-server.png)
+<img src="Images/Secret-server.png" width="300">
 
 Once logged in with the correct credentials, the user sees a link to the production server `nuth-vas353-rmx`. 
 
@@ -16,7 +16,7 @@ Once logged in with the correct credentials, the user sees a link to the product
 
 Clicking on this link gives access to a PuTTy launcher application which opens a terminal to the server `nuth-vas353-rmx@nuth-vas353`. 
 
-![terminal.png](Images/terminal.png)
+![terminal.png](Images/Terminal.png)
 
 
 From here change directory to the eprase folder.
@@ -27,7 +27,8 @@ cd /eprase
 
 NB: the NUTH laptop must be connected to the Newcastle University network and show NUTH-AOV under the network settings.
 
-![networks.png](Images/networks.png)
+
+<img src="Images/networks.png" width="200">
 
 
 ### File structure
