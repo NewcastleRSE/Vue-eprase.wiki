@@ -52,7 +52,7 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v3
       - name: Publish to Registry
-        uses: elgohr/Publish-Docker-Github-Action@master
+        uses: elgohr/Publish-Docker-Github-Action@v5
         env:
           TARGET: staging
           VERSION: ${{ github.sha }}
@@ -67,7 +67,7 @@ jobs:
 
 #### .github/workflows/release.yml (release to production)
 
-This workflow file runs automatically after the build.yml file. These tagged releases prepare code for the production environment. It has never been possible to do automated deployment to live production servers so this has always been done by a manual process.
+This workflow file runs automatically after a tagged version of the code base has been created. These tagged releases prepare code for the production environment. It has never been possible to do automated deployment to live production servers so this has always been done by a manual process.
 
 The release.yml files publish another copy into the registry but labelled with a specific tag name which equates to a version number e.g. 2.9.1. All tag names must follow the Semantic Versioning format rules major.minor.patch - `tag_semver: true`.
 
@@ -86,7 +86,7 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
       - name: Publish to Registry
-        uses: elgohr/Publish-Docker-Github-Action@main
+        uses: elgohr/Publish-Docker-Github-Action@v5
         env:
           TARGET: production
         with:
@@ -98,4 +98,4 @@ jobs:
           buildargs: TARGET
 ```
 
-
+NB: GitHub action scripts need to be updated occasionally, as build will eventually fail. Latest version viewable at : [https://github.com/elgohr/Publish-Docker-Github-Action](https://github.com/elgohr/Publish-Docker-Github-Action)
