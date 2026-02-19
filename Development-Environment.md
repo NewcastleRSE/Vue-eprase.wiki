@@ -197,8 +197,8 @@ The build output shows the application port location on localhost. In this examp
 
 Loading the app in the browser should show the following welcome page. This may vary slightly depending upon some of the environment varaibles set in the backend. If the app is 'closed' then a closed banner will show instead.
 
-![eprase-welcome.png](Images/eprase-welcome.png)
+![eprase-welcome.png](Images/Eprase-welcome.png)
 
 To test whether the client is successfully connected to the Strapi back end, the best method is to click the register link and check to see whether a list of institutions appear in the 'Your NHS Trust' select drop down menu. As a caution, a hard load refresh may be needed to show the true state of the app.
 
-![eprase-register.png](Images/eprase-register.png)
+![eprase-register.png](Images/Eprase-register.png)
