@@ -173,7 +173,7 @@ If the admin users have been imported correctly the link above will redirect to 
 If a register page is displayed, the superadmin user has not been created correctly in the database and the set-up needs to be checked.
 
 
-### Running the frontend application
+### Running the front-end application
 
 Required: `Node.js` must be installed and `Docker`.
 

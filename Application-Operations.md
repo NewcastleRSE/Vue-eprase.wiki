@@ -42,7 +42,24 @@ CLIENT_VERSION=latest
 API_VERSION=latest
 ```
 
-QA releases are always tagged as 'latest'.
+QA releases are always tagged as 'latest'. If the application is refusing to update, either of the current 'latest' images may need to be removed manually and re-pulled from the registry.
+
+```
+$ docker image ls
+```
+
+Then remove the image with `docker rmi <image_id>`. You should see output similar to that below.
+
+```
+Untagged: epraseregistry.azurecr.io/eprase-server:latest
+Untagged: epraseregistry.azurecr.io/eprase-server@sha256:xxxxx
+Deleted: sha256:xxxxx
+Deleted: sha256:xxxxx
+```
+
+
+Then a new `docker compose up -d` will pull down the new image from Docker and bring the containers back up.
+
 
 
 ### Staging environment example
@@ -86,4 +103,12 @@ docker ps
 ```
 
 ![docker-prod.png](Images/docker-prod.png)
+
+
+## Caching Issues
+
+The staging version runs under the ncldata.dev domain. Sometimes the server is slow to update, if so the cache may need to be purged after a new deployment. This can be done by someone who has access to the ncldata.dev domain on Cloudflare. It is necessary to select the distinct sub domain `eprase` and run a purge cache operation. 
+
+
+
 
