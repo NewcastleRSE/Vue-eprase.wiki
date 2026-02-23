@@ -1,6 +1,6 @@
 ## Azure resources
 
-The application has a dedicated subscription and resource group in Azure. The group has multiple resources, the most important being the virtual machine (VM) the staging application is hosted on `eprase-staging` and the container (image) registry - `epraseregistry`. These are two of the several resources shown below. The SSH key for accessing the staging server is also hosted here - `eprase-staging_key`.
+The application has a dedicated subscription and resource group in Azure. The group has multiple resources, the most important being the virtual machine (VM) the staging application is hosted on `eprase-staging` and the container (image) registry - `epraseregistry`. These are two of the several resources shown below. The SSH key for accessing the staging server is also hosted here - `eprase-staging_key`. Click on the Overview tab to see the public key ssh-rsa hash.
 
 ![azure-resources](Images/azure-resources.png)
 
@@ -24,7 +24,7 @@ When first setting up the Eprase application on a server, it may be necessary to
 docker login epraseregistry.azurecr.io -u epraseregistry -p <password>
 ```
 
-The container registry has images for the client frontend and strapi backend applications, as well as images for the Postgres database (17:bullseye) and nginx (latest). New images are generated from the client and strapi code repositories and built by workflow files. These may be tagged as 'latest' amd destined for use on the staging server, or as versioned releases for the production server.
+The container registry has images for the client frontend and strapi backend applications, as well as images for the Postgres database (17:bullseye) and nginx (latest). New images are generated from the client and strapi code repositories and built by workflow files. These may be tagged as 'latest' and destined for use on the staging server, or as versioned releases for the production server. View the repositories by clicking on Services -> Repositories.
 
 These images are pulled from the registry by the staging and production environments using docker compose commands.
 
