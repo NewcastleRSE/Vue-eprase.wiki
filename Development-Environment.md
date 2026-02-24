@@ -126,6 +126,8 @@ A clean dataset in the form of a Strapi import file must be copied from a local 
 
 ```
 docker cp eprase-strapi-backend/eprase_clean.tar.gz eprase2-server-1:/opt/app
+
+docker exec -it eprase2-server-1 /bin/bash <container_id>:/opt/app npm run strapi import -- -f ./eprase_clean.tar.gz
 ```
 
 The import should run successfully as shown below:
