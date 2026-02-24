@@ -5,4 +5,4 @@
 5. [QA Environment](https://github.com/NewcastleRSE/Vue-eprase/wiki/QA-Environment)
 6. [Production Environment](https://github.com/NewcastleRSE/Vue-eprase/wiki/Production-Environment)
 7. [Application Operations](https://github.com/NewcastleRSE/Vue-eprase/wiki/Application-Operations)
-8. [Database Operations](https://github.com/NewcastleRSE/Vue-eprase/wiki/9atabase-Operations)
+8. [Database Operations](https://github.com/NewcastleRSE/Vue-eprase/wiki/Database-Operations)
