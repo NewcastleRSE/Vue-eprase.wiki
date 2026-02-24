@@ -58,7 +58,7 @@ Both files contain sensitive content in the form of DB credentials and should be
 
 #### .env
 
-There also needs to be an .env file created with the following environment variables set. Contact a member of the RSE Eprase team for example values.
+There also needs to be an .env file created with the following environment variables set. Contact a member of the RSE Eprase team for example values. 
 
 ```
 HOST=0.0.0.0

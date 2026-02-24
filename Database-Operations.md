@@ -30,4 +30,42 @@ To select table data: `select * from users`
 
 Quit the database: `\q`
 
+## Backing up and restoring database content (from 11/08/2025)
+
+Two lines have been added to the Dockerfile in this repo to set up a crontab for user 'node'.  This will run the Strapi export 
+command once a day, also removing any such export file older than 7 days, in order to save space on staging.  These cron jobs 
+will run within the 'api' container on staging and will create a back-up file with a name of the form export_YYYYMMDDhhmmss.tar.gz.  
+This is created in the top-level '/opt/app' directory within the container. [Reference](https://docs.strapi.io/cms/data-management/export)
+
+`0 1 * * * npm run strapi export -- --no-encrypt
+0 2 * * * find /opt/app -name export_* -mtime +7 -delete`
+
+Obviously the back-up file will persist only as long as the container is up, so it needs to be copied to a safe location outside 
+of the docker container so it can be restored when necessary.  
+
+On staging itself, the following crontab has been set up for staginguser to copy the latest export file from the 'api'
+container to the host directory '/home/staginguser/strapi_db_backups':
+
+`
+DATEVAR=`date '+%Y%m%d%H%M%S'`
+0 3 * * * docker cp api:/opt/app/export_$DATEVAR.tar.gz /home/staginguser/strapi_db_backups
+0 4 * * * find /home/staginguser/strapi_db_backups -name export_* -mtime +7 -delete
+`
+
+It can be viewed with:
+
+`crontab -l`
+
+and edited in nano with:
+
+`crontab -e`
+
+To restore database content (this will *DELETE EVERYTHING*) so be very careful! Check the size of the back-up files in /home/staginguser/strapi_db_backups;
+if one looks suspiciously smaller than the others, or is zero length, *DO NOT* attempt to use it!
+
+On staging, logged in as staginguser, copy the selected database export file from /home/staginguser/strapi_db_backups to the 'api' container using:
+
+`docker cp <name_of_backup> api:/<name_of_backup>`
+
+
 

@@ -138,4 +138,3 @@ The containers are configure to restart automatically unless stopped manually by
 ![docker-nginx-architecture-QA.png](Images/docker-nginx-architecture-QA.png)
 
 
-
