@@ -8,10 +8,14 @@ See [Production-Environment.md](Production-Environment.md)
 
 ### List all the containers
 
-Once logged in at a terminal and in the correct directory, docker containers can be explored - `docker ps` will list all the container ids. You can explore a container using it's id and the bash shell.
+Once logged in at a terminal and in the correct directory, docker containers can be explored - `docker ps` will list all the container ids. You can explore a container using it's id and the bash shell or its name.
 
 ```
 docker exec -it <container-id> /bin/bash
+
+or 
+
+docker exec -it database /bin/bash
 ```
 
 ### Use psql to open a connection to the database container
@@ -19,16 +23,45 @@ docker exec -it <container-id> /bin/bash
 To see the state of data in the database use:
 
 ```
-docker exec -it <container-name> psql -U eprase eprase
+docker exec -it database psql -U eprase eprase
 ```
 
-It will open a connection that allows you to use SQL queries.
+It will open a connection shell `eprase=#` that allows you to use SQL queries.
 
 To see all tables: `\dt`
 
 To select table data: `select * from users`
 
 Quit the database: `\q`
+
+Use `exit;` to quit the terminal or leave a container shell.
+
+#### Save table contents to CSV
+
+From outside the docker container you can also pipe the output from any table into a csv file e.g.
+
+```
+docker exec -it database psql -U eprase -d eprase -c "COPY (SELECT * FROM users) TO STDOUT CSV" > users.csv
+```
+
+#### Download CSV files from the staging server
+
+
+CSV files can be downloaded into a suitable local directory using the Secure Copy (SCP) protocol. You need to use a new terminal window as the scp command uses the staging public key and logs in automatically.  e.g.
+
+```
+scp -i eprase-staging_key.pem staginguser@172.187.168.56:/home/staginguser/users.csv ~/Downloads/Eprase2
+
+```
+
+You will see the output of any files downloaded in the terminal.
+
+![file-download.png](Images/file-download.png)
+
+#### Download CSV files from the production server
+
+TBC
+
 
 ## Backing up and restoring database content (from 11/08/2025)
 

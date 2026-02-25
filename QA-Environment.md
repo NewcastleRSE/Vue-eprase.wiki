@@ -137,4 +137,12 @@ The containers are configure to restart automatically unless stopped manually by
 
 ![docker-nginx-architecture-QA.png](Images/docker-nginx-architecture-QA.png)
 
+## Reclaim server space
 
+Running docker compose multiple times eventually uses up disk space. If docker starts behaving in an erractic manner it can be worth using:
+
+```
+docker system prune
+```
+
+This removes any dangling images and old containers.

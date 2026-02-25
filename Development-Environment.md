@@ -105,16 +105,36 @@ EDITOR2_PASSWORD=
 
 ### Running the backend application
 
-Firstly the application must be built using docker compose. This will create a version of Strapi with a clean database. 
+Firstly the application must be built using docker compose. This will create a version of Strapi with a clean database. Check that the Strapi version is 5.14, this can be upgraded later.
+
+The package.json file shows the Strapi version number.
 
 ```
-docker compose build
+    "@strapi/plugin-cloud": "^5.9.0",
+    "@strapi/plugin-users-permissions": "^5.9.0",
+    "@strapi/strapi": "^5.14",
+
 ```
 
-Then get the containers running:
+The following commands should be executed while inside the eprase-strapi-backend directory.
+
+Install the node_modules first.
+
+```
+npm install
+```
+
+Build Strapi with a clean database.
+
+```
+docker compose builddocker
+```
+
+Then get the containers running and view them:
 
 ```
 docker compose up -d
+docker ps
 ```
 
 The output should look similar to the image below showing the port mappings and other information.
@@ -122,22 +142,27 @@ The output should look similar to the image below showing the port mappings and 
 ![Docker-up.png](Images/Docker-up.png)
 
 
-A clean dataset in the form of a Strapi import file must be copied from a local location into the server container `opt/app` directory. The version number of Strapi is important and must match the version of strapi running inside the container, otherwise the import will fail. This file import runs core data into the application that is needed for the user registration to work properly.
+A clean dataset in the form of a Strapi import file must be copied from a local location into the server container `opt/app` directory. The version number of Strapi is important and must match the version of strapi running inside the container, otherwise the import will fail. This file import runs core data into the application that is needed for the user registration to work properly. Currently the data import file is from Strapi version `5.14`, so the destimation version of Strapi must match this. This version can then be upgraded once data has been imported.
+
+Import the data. You need to be in the Eprase2 or higher level directory to do this.
 
 ```
 docker cp eprase-strapi-backend/eprase_clean.tar.gz eprase2-server-1:/opt/app
 
-docker exec -it eprase2-server-1 /bin/bash <container_id>:/opt/app npm run strapi import -- -f ./eprase_clean.tar.gz
+docker exec -it eprase2-server-1  npm run strapi import -- -f ./eprase_clean.tar.gz
 ```
 
 The import should run successfully as shown below:
 
 ![strapi-import.png](Images/strapi-import.png)
 
-The tables populated by the import are also listed in the output generated.
-
-
 <img src="Images/Strapi-import-tables.png" width="350">
+
+The tables populated by the import are also listed in the output generated. Once the data is imported, the version of Strapi can be upgraded to the latest version.
+
+```
+docker exec -it api npx @strapi/upgrade latest
+```
 
 
 NB EDITS required?
@@ -145,10 +170,9 @@ NB EDITS required?
 Once the database has been populated, it is necessary to bring the containers down and edit some of the code in the eprase-strapi-backend repository (index.ts) The lines below can be uncommented.
 
 ```
-await createReporterRoleAndUsers()
-
-await createSuperAdmin()
-userWebhooks()
+    // grantPermissions()
+    // userWebhooks()
+    // populatePatientDOBs()
 ```
 
 ### Check the backend application is running

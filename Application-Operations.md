@@ -106,6 +106,22 @@ docker ps
 ![docker-prod.png](Images/docker-prod.png)
 
 
+## Update the Strapi admin password
+
+Login to the api container
+
+```
+docker exec -it api /bin/bash
+
+strapi admin:reset-user-password --email="your-admin-email@example.com" --password="your-new-password"
+```
+
+## Update the Strapi version
+
+```
+docker exec -it api /bin/bash npx @strapi/upgrade latest
+```
+
 ## Caching Issues
 
 The staging version runs under the ncldata.dev domain. Sometimes the server is slow to update, if so the cache may need to be purged after a new deployment. This can be done by someone who has access to the ncldata.dev domain on Cloudflare. It is necessary to select the distinct sub domain `eprase` and run a purge cache operation. 

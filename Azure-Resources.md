@@ -22,6 +22,7 @@ When first setting up the Eprase application on a server, it may be necessary to
 
 ```
 docker login epraseregistry.azurecr.io -u epraseregistry -p <password>
+
 ```
 
 The container registry has images for the client frontend and strapi backend applications, as well as images for the Postgres database (17:bullseye) and nginx (latest). New images are generated from the client and strapi code repositories and built by workflow files. These may be tagged as 'latest' and destined for use on the staging server, or as versioned releases for the production server. View the repositories by clicking on Services -> Repositories.
