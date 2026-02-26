@@ -51,7 +51,7 @@ docker exec -it database psql -U eprase -d eprase -c "COPY (SELECT * FROM assess
 You can do the same thing but save the file straight to your local machine without logging in first, just from your local terminal, with:
 
 ```
-ssh root@{ip.address} 'docker exec database psql -U eprase -d eprase -c "COPY (SELECT * FROM assessments) TO STDOUT WITH CSV HEADER"' > ~/Downloads/assessments.csv
+ssh -i path/to/eprase-staging_key.pem staginguser@172.187.168.56 'docker exec database psql -U eprase -d eprase -c "COPY (SELECT * FROM assessments) TO STDOUT CSV HEADER"' > path/to/assessments.csv
 ```
 
 
@@ -78,7 +78,9 @@ You will see the output of any files downloaded in the terminal.
 
 This command will prompt you for the password and then download all CSV files in the given directory:
 
-```scp root@{ip.address}:/root/csv_exports/*.csv ~/Downloads```
+```
+scp root@{ip.address}:/root/csv_exports/*.csv ~/Downloads
+```
 
 
 ## Backing up and restoring database content (from 11/08/2025)
@@ -120,6 +122,7 @@ On staging, logged in as staginguser, copy the selected database export file fro
 
 To grab a dump of the entire postgres database and save it to your local machine, you can use:
 
-```ssh root@{ip.address} "docker exec database pg_dump -U eprase eprase" > ~/Downloads/eprase_dump.sql```
+```
+ssh -i ~/.ssh/eprase-staging_key.pem staginguser@172.187.168.56 "docker exec database pg_dump -U eprase eprase" > path/to/eprase_dump.sql
+```
 
-You'll be prompted for the password. Modify the destination path and filename to suit your local machine/preferences.
