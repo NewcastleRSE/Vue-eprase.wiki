@@ -50,31 +50,8 @@ docker exec -it database psql -U eprase -d eprase -c "COPY (SELECT * FROM users)
 
 #### Generate reports in CSV format
 
-In a directory on production called csv_exports there's a shell script called export_csv_files.sh, which generates reports that Ellie uses to make graphs in PowerBI. That script wipes out the previous CSV files and then makes new ones. It's run manually about once a week, but could be added as a cron job. It contains the following commands, each of which selects from a postgresql view rather than an actual table (see SQL.md for the underlying queries that the views represent):
+In a directory on production called csv_exports there's a shell script called export_csv_files.sh, which generates reports that Ellie uses to make graphs in PowerBI. That script wipes out the previous CSV files and then makes new ones. It's run manually about once a week, but could be added as a cron job. It contains docker exec database commands, each of which selects from a postgresql view rather than an actual table (see SQL.md for the details).
 
-```DATEVAR=`date +'%Y%m%d'`
-rm -f ./*.csv
-
-docker exec -t database psql -U eprase -d eprase -c "COPY (SELECT * FROM assessment_summary) TO STDOUT WITH (FORMAT CSV, HEADER)" > assessments_summary_$DATEVAR.csv;
-
-docker exec -t database psql -U eprase -d eprase -c "COPY (SELECT * FROM scenario_summary) TO STDOUT WITH (FORMAT CSV, HEADER)" > scenario_data_$DATEVAR.csv;
-
-docker exec -t database psql -U eprase -d eprase -c "COPY ( SELECT * FROM mitigation_summary ) TO STDOUT WITH (FORMAT CSV, HEADER)" > mitigation_percentages_$DATEVAR.csv;
-
-docker exec -t database psql -U eprase -d eprase -c "COPY ( SELECT * FROM config_summary ) TO STDOUT WITH (FORMAT CSV, HEADER)" > config_error_data_$DATEVAR.csv;
-
-docker exec -t database psql -U eprase eprase -c "COPY (SELECT * FROM system_summary) TO STDOUT WITH (FORMAT CSV, HEADER)" > system_data_$DATEVAR.csv;
-
-docker exec -t database psql -U eprase eprase -c "COPY ( SELECT * FROM optout_summary) TO STDOUT WITH (FORMAT CSV, HEADER)" > opt_outs_$DATEVAR.csv;
-
-docker exec -t database psql -U eprase eprase -c "COPY (SELECT * FROM mitigation_by_scenario ) TO STDOUT WITH (FORMAT CSV, HEADER)" > mitigations_by_scenario_$DATEVAR.csv;
-
-docker exec -t database psql -U eprase eprase -c "COPY ( SELECT * FROM mitigation_by_category ) TO STDOUT WITH (FORMAT CSV, HEADER)" > mitigations_by_category_$DATEVAR.csv;
-
-docker exec -t database psql -U eprase eprase -c "COPY ( SELECT * FROM category_risk_report ) TO STDOUT WITH (FORMAT CSV, HEADER)" > category_risk_report_$DATEVAR.csv;
-
-docker exec -t database psql -U eprase eprase -c "COPY ( SELECT * FROM scenario_risk_report ) TO STDOUT WITH (FORMAT CSV, HEADER)" > scenario_risk_report_$DATEVAR.csv;
-```
 
 #### Download CSV files from the staging server
 
