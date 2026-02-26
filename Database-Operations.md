@@ -34,7 +34,7 @@ To see the structure of a single table: `\d tablename`
 
 To see what views (virtual tables) have been created: `\dv`
 
-To select table data: `select * from users`
+To select table data: `select * from tablename;`
 
 Quit the database: `\q`
 
