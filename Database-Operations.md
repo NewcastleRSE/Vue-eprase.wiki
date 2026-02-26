@@ -57,7 +57,7 @@ ssh root@192.168.241.18 'docker exec database psql -U eprase -d eprase -c "COPY 
 
 #### Generate reports in CSV format
 
-In a directory on production called csv_exports there's a shell script called export_csv_files.sh, which generates reports that Ellie uses to make graphs in PowerBI. That script wipes out the previous CSV files and then makes new ones. It's run manually about once a week, but could be added as a cron job. It contains docker exec database commands, each of which selects from a postgresql view rather than an actual table (see SQL.md for the details).
+In a directory on production called csv_exports there's a shell script called export_csv_files.sh, which generates reports that Ellie uses to make graphs in PowerBI. That script wipes out the previous CSV files and then makes new ones. It's run manually about once a week, but could be added as a cron job. It contains docker exec database commands, each of which selects from a postgresql view rather than an actual table (see [SQL.md](https://github.com/NewcastleRSE/epraseStrapiStagingProd/blob/main/SQL.md) for the details).
 
 
 #### Download CSV files from the staging server
