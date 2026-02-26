@@ -50,7 +50,8 @@ docker exec -it database psql -U eprase -d eprase -c "COPY (SELECT * FROM assess
 
 You can do the same thing but save the file straight to your local machine with:
 
-```ssh root@192.168.241.18 'docker exec database psql -U eprase -d eprase -c "COPY (SELECT * FROM assessments) TO STDOUT WITH CSV HEADER"' > ~/Downloads/assessments.csv
+```
+ssh root@192.168.241.18 'docker exec database psql -U eprase -d eprase -c "COPY (SELECT * FROM assessments) TO STDOUT WITH CSV HEADER"' > ~/Downloads/assessments.csv
 ```
 
 
