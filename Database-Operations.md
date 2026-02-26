@@ -42,11 +42,17 @@ Use `exit;` to quit the terminal or leave a container shell.
 
 #### Save table contents to CSV
 
-From outside the docker container you can also pipe the output from any table into a csv file e.g.
+From outside the docker container you can also pipe the output from any table into a csv file on the remote server e.g.
 
 ```
-docker exec -it database psql -U eprase -d eprase -c "COPY (SELECT * FROM users) TO STDOUT CSV" > users.csv
+docker exec -it database psql -U eprase -d eprase -c "COPY (SELECT * FROM assessments) TO STDOUT CSV HEADER" > assessments.csv
 ```
+
+You can do the same thing but save the file straight to your local machine with:
+
+```ssh root@192.168.241.18 'docker exec database psql -U eprase -d eprase -c "COPY (SELECT * FROM assessments) TO STDOUT WITH CSV HEADER"' > ~/Downloads/assessments.csv
+```
+
 
 #### Generate reports in CSV format
 
