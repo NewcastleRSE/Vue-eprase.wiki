@@ -105,32 +105,32 @@ EDITOR2_PASSWORD=
 
 ### Running the backend application
 
-Firstly the application must be built using docker compose. This will create a version of Strapi with a clean database. Check that the Strapi version is 5.14, this can be upgraded later.
+Firstly the application must be built using docker compose. This will create a version of Strapi with a clean database. Check that the Strapi version is 5.36, this can be upgraded later.
 
 The package.json file shows the Strapi version number.
 
 ```
-    "@strapi/plugin-cloud": "^5.9.0",
-    "@strapi/plugin-users-permissions": "^5.9.0",
-    "@strapi/strapi": "^5.14",
+    "@strapi/plugin-cloud": "^5.36.0",
+    "@strapi/plugin-users-permissions": "^5.36.0",
+    "@strapi/strapi": "^5.36.0",
 
 ```
 
-The following commands should be executed while inside the eprase-strapi-backend directory.
-
-Install the node_modules first.
+The following command should be executed while inside the eprase-strapi-backend directory.
+Install the node_modules with :
 
 ```
 npm install
 ```
 
-Build Strapi with a clean database.
+Docker commands needs to be run inside the eprase-strapi-backend containing directory.
+To build Strapi with a clean database.
 
 ```
 docker compose build
 ```
 
-Then get the containers running and view them:
+Get the containers running and view them:
 
 ```
 docker compose up -d
@@ -144,14 +144,14 @@ The output should look similar to the image below showing the port mappings and 
 
 A clean dataset in the form of a Strapi import file exists in the app database directory. The version number of Strapi is important and must match/or be close to the version of strapi running inside the container, otherwise the import will fail. This file import runs core data into the application that is needed for the user registration to work properly. Currently the data import file is from Strapi version `5.37`.
 
-Import the data. You need to be inside the eprase-server-1 container to do this.
+Import the data. You need to be inside the eprase-server-1 container to do this. The following command opens a shell inside the docker container.
 
 ```
 docker exec -it eprase2-server-1 /bin/bash
 
 ```
 
-POnce inside the continer shell typoe 
+Once inside the continer shell type :
 
 ```
 npm run strapi import -- -f database/eprase_clean_strapi_5_37.tar.gz
