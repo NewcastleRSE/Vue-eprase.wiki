@@ -83,6 +83,10 @@ scp root@{ip.address}:/root/csv_exports/*.csv ~/Downloads
 ```
 
 
+
+strapi admin:reset-user-password --email="your-admin-email@example.com" --password="your-new-password"
+
+
 ## Backing up and restoring database content (from 11/08/2025)
 
 Two lines have been added to the Dockerfile in this repo to set up a crontab for user 'node'.  This will run the Strapi export 

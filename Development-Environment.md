@@ -127,7 +127,7 @@ npm install
 Build Strapi with a clean database.
 
 ```
-docker compose builddocker
+docker compose build
 ```
 
 Then get the containers running and view them:
@@ -142,38 +142,39 @@ The output should look similar to the image below showing the port mappings and 
 ![Docker-up.png](Images/Docker-up.png)
 
 
-A clean dataset in the form of a Strapi import file must be copied from a local location into the server container `opt/app` directory. The version number of Strapi is important and must match the version of strapi running inside the container, otherwise the import will fail. This file import runs core data into the application that is needed for the user registration to work properly. Currently the data import file is from Strapi version `5.14`, so the destimation version of Strapi must match this. This version can then be upgraded once data has been imported.
+A clean dataset in the form of a Strapi import file exists in the app database directory. The version number of Strapi is important and must match/or be close to the version of strapi running inside the container, otherwise the import will fail. This file import runs core data into the application that is needed for the user registration to work properly. Currently the data import file is from Strapi version `5.37`.
 
-Import the data. You need to be in the Eprase2 or higher level directory to do this.
+Import the data. You need to be inside the eprase-server-1 container to do this.
 
 ```
-docker cp eprase-strapi-backend/eprase_clean.tar.gz eprase2-server-1:/opt/app
+docker exec -it eprase2-server-1 /bin/bash
 
-docker exec -it eprase2-server-1  npm run strapi import -- -f ./eprase_clean.tar.gz
+```
+
+POnce inside the continer shell typoe 
+
+```
+npm run strapi import -- -f database/eprase_clean_strapi_5_37.tar.gz
 ```
 
 The import should run successfully as shown below:
 
-![strapi-import.png](Images/strapi-import.png)
+<img src="Images/Strapi-import.png" width="600">
+
+The output shows the tables populated.
 
 <img src="Images/Strapi-import-tables.png" width="350">
 
-The tables populated by the import are also listed in the output generated. Once the data is imported, the version of Strapi can be upgraded to the latest version.
+
+The tables populated by the import are also listed in the output generated. 
+
+Once the data is imported and if necessary, the version of Strapi can be upgraded to the latest version.
 
 ```
 docker exec -it api npx @strapi/upgrade latest
 ```
 
-
-NB EDITS required?
-
-Once the database has been populated, it is necessary to bring the containers down and edit some of the code in the eprase-strapi-backend repository (index.ts) The lines below can be uncommented.
-
-```
-    // grantPermissions()
-    // userWebhooks()
-    // populatePatientDOBs()
-```
+Exit the container with `exit`.
 
 ### Check the backend application is running
 
