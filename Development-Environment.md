@@ -159,7 +159,7 @@ npm run strapi import -- -f database/eprase_clean_strapi_5_37.tar.gz
 
 The import should run successfully as shown below:
 
-<img src="Images/strapi-import.png" width="600">
+![strapi-import.png](Images/strapi-import.png)
 
 The output shows the tables populated.
 
