@@ -116,6 +116,16 @@ docker exec -it api /bin/bash
 strapi admin:reset-user-password --email="your-admin-email@example.com" --password="your-new-password"
 ```
 
+## View the Strapi version 
+
+Login to the api container and then type `strapi -v` to see the version number running.
+
+```
+docker exec -it api /bin/bash
+
+strapi -v
+```
+
 ## Update the Strapi version
 
 ```
