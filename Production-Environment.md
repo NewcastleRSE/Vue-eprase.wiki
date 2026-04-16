@@ -4,13 +4,9 @@ The production server is managed by Newcastle Hospitals IT Service. It is runnin
 
 ### Access
 
-Access is primarily through NUTH laptops, going through the Secret Server system. [https://nuth-secretserver.nuth.nhs.uk/login.aspx](https://nuth-secretserver.nuth.nhs.uk/login.aspx)
+Access is primarily through NUTH laptops. The current prod server is named 'nuth-vas353'. Methods to access this server may change, however a terminal connection should be provided as part of the server interface.
 
-
-<img src="Images/Secret-server.png" width="500">
-
-Once logged in with the correct credentials, the user sees a link to the production server `nuth-vas353-rmx`. 
-
+Example below.
 
 ![nuth-vas353.png](Images/nuth-vas353.png)
 

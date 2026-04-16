@@ -18,6 +18,31 @@ or
 docker exec -it database /bin/bash
 ```
 
+#### Check the version of Strapi used in the api container
+
+Once logged into the api container, you can find the version of Strapi used.
+
+```
+docker exec -it <container-id> /bin/bash
+
+or 
+
+docker exec -it api /bin/bash
+```
+
+Print out the version number e.g. 5.40.0
+
+```
+strapi -v
+```
+
+#### Reset the Strapi admin password
+
+```
+strapi admin:reset-user-password --email="your-admin-email@example.com" --password="your-new-password"
+```
+
+
 ### Use psql to open a connection to the database container
 
 To see the state of data in the database use:
@@ -73,18 +98,6 @@ scp -i eprase-staging_key.pem staginguser@172.187.168.56:/home/staginguser/users
 You will see the output of any files downloaded in the terminal.
 
 ![file-download.png](Images/file-download.png)
-
-#### Download CSV files from the production server
-
-This command will prompt you for the password and then download all CSV files in the given directory:
-
-```
-scp root@{ip.address}:/root/csv_exports/*.csv ~/Downloads
-```
-
-
-
-strapi admin:reset-user-password --email="your-admin-email@example.com" --password="your-new-password"
 
 
 ## Backing up and restoring database content (from 11/08/2025)
