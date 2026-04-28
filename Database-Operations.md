@@ -42,7 +42,7 @@ strapi -v
 strapi admin:reset-user-password --email="your-admin-email@example.com" --password="your-new-password"
 ```
 
-#### Upgrade the verdsion of Strapi
+#### Upgrade the version of Strapi
 
 ```
 docker exec -it api npx @strapi/upgrade latest
@@ -110,7 +110,7 @@ You will see the output of any files downloaded in the terminal.
 Exporting a clean db from Strapi requires some manual steps to remove unwanted data. In addition to removing user entered data (assessments etc) it will be necessary to delete all the entries from 'up_users', 'magic_sessions' and 'strapi_sessions' to avoid import ordering problems later. Assuming all deletions done, follow the workflow below:
 
 
-Edit '.env' to set 'BOOT_MODE' to 'export' and apply the environment variables (see Development-Environment.md).
+Edit '.env' to set 'BOOT_MODE' to 'export' and apply the environment variables (see [Development-Environment.md](Development-Environment.md)).
 
 Stop the container, then restart. After the successful restart, do the export:
 
