@@ -42,6 +42,11 @@ strapi -v
 strapi admin:reset-user-password --email="your-admin-email@example.com" --password="your-new-password"
 ```
 
+#### Upgrade the verdsion of Strapi
+
+```
+docker exec -it api npx @strapi/upgrade latest
+```
 
 ### Use psql to open a connection to the database container
 
@@ -98,6 +103,30 @@ scp -i eprase-staging_key.pem staginguser@172.187.168.56:/home/staginguser/users
 You will see the output of any files downloaded in the terminal.
 
 ![file-download.png](Images/file-download.png)
+
+
+## Exporting a 'clean' dataset from Strapi
+
+Exporting a clean db from Strapi requires some manual steps to remove unwanted data. In addition to removing user entered data (assessments etc) it will be necessary to delete all the entries from 'up_users', 'magic_sessions' and 'strapi_sessions' to avoid import ordering problems later. Assuming all deletions done, follow the workflow below:
+
+
+Edit '.env' to set 'BOOT_MODE' to 'export' and apply the environment variables (see Development-Environment.md).
+
+Stop the container, then restart. After the successful restart, do the export:
+
+```
+docker exec -it eprase-server-1 npm run strapi export -- --no-encrypt
+```
+
+This creates a new base tar.gz export file in /opt/app in the 'eprase-server-1' container. Copy it from the container to the database directory of the repository.
+
+```
+docker cp eprase-server-1:/opt/app/<name_of_export_file_here> ./database/eprase_clean_strapi_<major_version>_<minor_version>.tar.gz
+```
+
+Now edit '.env' in the directory above the repo installation to set 'BOOT_MODE' to 'normal'.  This ensures that the Strapi bootstrap logic runs on the next restart.
+
+`docker compose up -d eprase-server-1`
 
 
 ## Backing up and restoring database content (from 11/08/2025)

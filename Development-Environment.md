@@ -63,6 +63,9 @@ There also needs to be an .env file created with the following environment varia
 ```
 HOST=0.0.0.0
 PORT=1337
+# Change this according to how Strapi should boot (and which bootstrap logic should execute)
+# Values are normal|import|export - normal being the default
+BOOT_MODE=normal
 NODE_ENV=development
 IS_STAGING=false
 APP_KEYS=""
@@ -70,6 +73,14 @@ API_TOKEN_SALT=""
 ADMIN_JWT_SECRET=""
 TRANSFER_TOKEN_SALT=""
 JWT_SECRET=""
+# JWT lasts 4 hours
+JWT_LIFESPAN=14400
+# Sessions time out in 2 hours
+INACTIVITY_TIMEOUT=7200000
+# Sessions time out in 5 minutes for multi-user testing
+#INACTIVITY_TIMEOUT=300000
+# Refresh token (if used) last 7 days
+REFRESH_TOKEN_LIFESPAN=604800
 DATABASE_HOST=
 DATABASE_PORT=
 DATABASE_NAME=
@@ -105,19 +116,18 @@ EDITOR2_PASSWORD=
 
 ### Running the backend application
 
-Firstly the application must be built using docker compose. This will create a version of Strapi with a clean database. Check that the Strapi version is 5.36, this can be upgraded later.
+Firstly the application must be built using docker compose. This will create a version of Strapi with a clean database. 
 
 The package.json file shows the Strapi version number.
 
 ```
-    "@strapi/plugin-cloud": "^5.36.0",
-    "@strapi/plugin-users-permissions": "^5.36.0",
-    "@strapi/strapi": "^5.36.0",
+    "@strapi/plugin-users-permissions": "5.40.0",
+    "@strapi/strapi": "5.40.0",
 
 ```
 
 The following command should be executed while inside the eprase-strapi-backend directory.
-Install the node_modules with :
+Install the dependiencies into node_modules with :
 
 ```
 npm install
@@ -141,40 +151,50 @@ The output should look similar to the image below showing the port mappings and 
 
 ![Docker-up.png](Images/Docker-up.png)
 
+### Import data into a clean database
 
-A clean dataset in the form of a Strapi import file exists in the app database directory. The version number of Strapi is important and must match/or be close to the version of strapi running inside the container, otherwise the import will fail. This file import runs core data into the application that is needed for the user registration to work properly. Currently the data import file is from Strapi version `5.37`.
 
-Import the data. You need to be inside the eprase-server-1 container to do this. The following command opens a shell inside the docker container.
+A clean dataset in the form of a Strapi import file exists in the app 'database' directory. The version number of Strapi is important and must match/or be close to the version of strapi running inside the container, otherwise the import will fail. This file import runs core data into the application that is needed for the user registration to work properly. Currently the data import file is from Strapi version `5.40`.
+
+Firstly change the environment variable `BOOT_MODE` to `import` in the .env file. 
+Apply the changed environment variable with:
+
+`source .env`
+
+or 
+
+`export $(xargs < .env)`
+
+
+Import the data into the running container.
 
 ```
-docker exec -it eprase2-server-1 /bin/bash
+docker exec -it eprase2-server-1 npm run strapi import -- -f /opt/app/database/eprase_clean_strapi_5_40.tar.gz
 
-```
-
-Once inside the continer shell type :
-
-```
-npm run strapi import -- -f database/eprase_clean_strapi_5_37.tar.gz
 ```
 
 The import should run successfully as shown below:
 
 ![strapi-import.png](Images/strapi-import.png)
 
-The output shows the tables populated.
-
-<img src="Images/Strapi-import-tables.png" width="350">
-
-
 The tables populated by the import are also listed in the output generated. 
 
-Once the data is imported and if necessary, the version of Strapi can be upgraded to the latest version.
+### Reset to 'normal' strapi mode
 
-```
-docker exec -it api npx @strapi/upgrade latest
-```
+Once the data is imported, reset Strapi back to normal operational mode. Stop the docker containers (`CTL-C` or `docker compose down`), and change the environment variable `BOOT_MODE` to `normal` in the .env file.
 
-Exit the container with `exit`.
+Apply the changed environment variable with:
+
+`source .env`
+
+or 
+
+`export $(xargs < .env)`
+
+Restart the containers
+
+`docker compose up -d`
+
 
 ### Check the backend application is running
 
