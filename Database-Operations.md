@@ -110,7 +110,7 @@ You will see the output of any files downloaded in the terminal.
 Exporting a clean db from Strapi requires some manual steps to remove unwanted data. In addition to removing user entered data (assessments etc) it will be necessary to delete all the entries from 'up_users', 'magic_sessions' and 'strapi_sessions' to avoid import ordering problems later. Assuming all deletions done, follow the workflow below:
 
 
-Edit '.env' to set 'BOOT_MODE' to 'export' and apply the environment variables (see [Development-Environment.md](Development-Environment.md)).
+Edit `.env` to set `BOOT_MODE` to `export` and apply the environment variables (see [Development-Environment.md](Development-Environment.md)).
 
 Stop the container, then restart. After the successful restart, do the export:
 
@@ -124,7 +124,7 @@ This creates a new base tar.gz export file in /opt/app in the 'eprase-server-1' 
 docker cp eprase-server-1:/opt/app/<name_of_export_file_here> ./database/eprase_clean_strapi_<major_version>_<minor_version>.tar.gz
 ```
 
-Now edit '.env' in the directory above the repo installation to set 'BOOT_MODE' to 'normal'.  This ensures that the Strapi bootstrap logic runs on the next restart.
+Now edit `.env` in the directory above the repo installation to set `BOOT_MODE` to `normal`.  This ensures that the Strapi bootstrap logic runs on the next restart.
 
 `docker compose up -d eprase-server-1`
 
