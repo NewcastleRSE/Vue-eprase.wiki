@@ -29,6 +29,7 @@ NB: the NUTH laptop must be connected to the Newcastle University network and sh
 
 ### File structure
 
+
 ```
 eprase
     - .env
@@ -47,8 +48,20 @@ eprase
 
 For the application to run succesfully the files and sub-directories must have the same owner and group settings (nuth-vas353-rmx). These can be configured with the CHOWN and CHMOD commands.
 
+
 ![File-owner-groups.png](Images/File-owner-groups.png)
 
+
+### Environment variables
+
+The `.env` file contains extra variables to manage the versions of code releases for the front and back end. Both the `API_VERSION` and `CLIENT_VERSION` take the value of the current version of code deployed. The `IS_STAGING` variable is set to `false`, `NODE_ENV` is set to `prod`.
+
+```
+NODE_ENV=prod
+IS_STAGING=false
+API_VERSION=1.0.7
+CLIENT_VERSION=3.1.7
+```
 
 #### docker-compose.yml
 
@@ -126,7 +139,24 @@ networks:
           gateway: 193.168.12.129
 ``` 
 
-The docker-compose.yml sets up 4 containers : nginx, client, api and database. 
+### Docker commands
+
+```
+docker compose build
+docker compose up -d
+docker compose down
+docker compose down -v
+```
+
+Update the client only
+
+```
+docker pull epraseregistry.azurecr.io/eprase-client:3.1.7
+docker compose pull
+docker compose up -d --no-deps client
+```
+
+The docker-compose.yml sets up 4 containers : nginx, client, api and database. Pgadmin is not set-up in production for greater security.
 
 Nginx handles the routing between the containers and external requests. It works with port 80 (http) and port 443 (https) for external connections. There are 2 networks created `api` and `public`. Nginx and api sit in both networks, client only in public, and database only in api network.
 

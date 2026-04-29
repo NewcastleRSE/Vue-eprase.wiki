@@ -1,6 +1,6 @@
 ## QA environment
 
-The QA or staging environment is a dedicated Azure VM `eprase-staging`, part of the eprase resource group. While depoyment was previously automated via GitHub workflows, staging also now has manual deployment. See [System-Architecture.md](System-Architecture.md).
+The QA or staging environment is a dedicated Azure VM `eprase-staging`, part of the eprase resource group. While deployment was previously automated via GitHub workflows, staging also now has manual deployment. See [System-Architecture.md](System-Architecture.md).
 
 
 Since the staging site has open internet access it has been necessary to clearly label the site as a test site only and provide a link to the real production site.
@@ -47,12 +47,24 @@ Unlike the production set up, the files for the application are simply at the st
 ```
 
 
-
 ### QA Nginx config
 
 See [Nginx.conf-QA.md](Nginx.conf-QA.md)
 
+### Environment variables
+
+The `.env` file contains extra variables to manage the versions of code releases for the front and back end. Both the `API_VERSION` and `CLIENT_VERSION` take the value `latest`. The `IS_STAGING` variable is set to `true`, `NODE_ENV` is set to `development`.
+
+```
+NODE_ENV=development
+IS_STAGING=true
+API_VERSION=latest
+CLIENT_VERSION=latest;
+```
+
 #### docker-compose.yml
+
+Unlike the local development set-up, all parts of the application are run in Docker containers, including the front-end client.
 
 ```
 services:
@@ -127,6 +139,24 @@ networks:
   api:
   public:
 ```  
+
+### Docker commands
+
+```
+docker compose build
+docker compose up -d
+docker compose down
+docker compose down -v
+```
+
+Update the client only
+
+```
+docker pull epraseregistry.azurecr.io/eprase-client:latest
+docker compose pull
+docker compose up -d --no-deps client
+```
+
 
 The docker-compose.yml sets up 5 containers : nginx, client, api, pgadmin and database. 
 

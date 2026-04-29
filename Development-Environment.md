@@ -58,7 +58,7 @@ Both files contain sensitive content in the form of DB credentials and should be
 
 #### .env
 
-There also needs to be an .env file created with the following environment variables set. Contact a member of the RSE Eprase team for example values. 
+There also needs to be an .env file created at the containing directory root with the following environment variables set. Contact a member of the RSE Eprase team for example values. 
 
 ```
 HOST=0.0.0.0
@@ -67,6 +67,7 @@ PORT=1337
 # Values are normal|import|export - normal being the default
 BOOT_MODE=normal
 NODE_ENV=development
+CLIENT_DOMAIN="http://localhost:8084"
 IS_STAGING=false
 APP_KEYS=""
 API_TOKEN_SALT=""
@@ -116,30 +117,42 @@ EDITOR2_PASSWORD=
 
 ### Running the backend application
 
-Firstly the application must be built using docker compose. This will create a version of Strapi with a clean database. 
+Clone the https://github.com/NewcastleRSE/epraseStrapiStagingProd repository into the parent project directory. Rename the directory `eprase-strapi-backend`.
 
-The package.json file shows the Strapi version number.
-
-```
-    "@strapi/plugin-users-permissions": "5.40.0",
-    "@strapi/strapi": "5.40.0",
+Change folder permissions in the eprase-strapi-backend directory by running these commands at root level.
 
 ```
+find src -type f -exec chmod 666 {} \;
+find src -type d -exec chmod 777 {} \;
+find types -type f -exec chmod 666 {} \;
+find types -type d -exec chmod 777 {} \;
+find public -type f -exec chmod 666 {} \;
+find public -type d -exec chmod 777 {} \;
+find config -type f -exec chmod 666 {} \;
+find config -type d -exec chmod 777 {} \;
+```
 
-The following command should be executed while inside the eprase-strapi-backend directory.
-Install the dependiencies into node_modules with :
+Also at root level, install Strapi dependencies with the command
 
 ```
 npm install
 ```
 
-Docker commands needs to be run inside the eprase-strapi-backend containing directory.
-To build Strapi with a clean database.
+This create and populates the `node_modules` directory.
+
+### Using Docker
+
+The Eprase backend application must be built using docker compose. The `docker-compose.yml` file creates and controls multiple containers, with Strapi being the `api` (staging/production) or `eprase2-server-1` (local development) container. 
+
+Docker commands needs to be run inside the eprase-strapi-backend containing directory (in this example, Eprase2).
+
+ ### Build the backend application
 
 ```
 docker compose build
 ```
 
+Strapi builds with an empty database, default tables only.
 Get the containers running and view them:
 
 ```
@@ -153,8 +166,15 @@ The output should look similar to the image below showing the port mappings and 
 
 ### Import data into a clean database
 
+A clean dataset in the form of a Strapi import file exists in the `eprase-strapi-backend/database` directory. The version number of Strapi is important and must match/or be close to the version of strapi running inside the container, otherwise the import will fail. This file import runs core data into the application that is needed for the user registration to work properly. Currently the data import file is from Strapi version `5.40`.
 
-A clean dataset in the form of a Strapi import file exists in the app 'database' directory. The version number of Strapi is important and must match/or be close to the version of strapi running inside the container, otherwise the import will fail. This file import runs core data into the application that is needed for the user registration to work properly. Currently the data import file is from Strapi version `5.40`.
+The package.json file shows the Strapi version number.
+
+```
+    "@strapi/plugin-users-permissions": "5.40.0",
+    "@strapi/strapi": "5.40.0",
+
+```
 
 Firstly change the environment variable `BOOT_MODE` to `import` in the .env file. 
 Apply the changed environment variable with:
@@ -176,8 +196,7 @@ docker exec -it eprase2-server-1 npm run strapi import -- -f /opt/app/database/e
 The import should run successfully as shown below:
 
 ![strapi-import.png](Images/strapi-import.png)
-
-The tables populated by the import are also listed in the output generated. 
+ 
 
 ### Reset to 'normal' strapi mode
 
@@ -200,11 +219,11 @@ Restart the containers
 
 #### PgAdmin
 
-You can check the database directly  and data tables via the pgadmin interface. (Not available in production).
+You can check the database directly and data tables via the `pgadmin` interface. (Not available in production).
 
 http://localhost:8000/
 
-In the Object Explorer view expand - Servers -> ePRaSE -> Databases -> eprase -> Schemas -> public -> tables to see whether dtaa has been imported correctly.
+In the Object Explorer view expand - Servers -> ePRaSE -> Databases -> eprase -> Schemas -> public -> tables to see whether data has been imported correctly.
 
 ![pgadmin.png](Images/pgadmin.png)
 
@@ -222,7 +241,7 @@ If a register page is displayed, the superadmin user has not been created correc
 
 ### Running the front-end application
 
-Required: `Node.js` must be installed and `Docker`.
+Required: `Node.js` must be installed. In local development, the front-end is run separately from the Dockerised back-end.
 
 #### Vue client
 
