@@ -54,10 +54,11 @@ For the application to run succesfully the files and sub-directories must have t
 
 ### Environment variables
 
-The `.env` file contains extra variables to manage the versions of code releases for the front and back end. Both the `API_VERSION` and `CLIENT_VERSION` take the value of the current version of code deployed. The `IS_STAGING` variable is set to `false`, `NODE_ENV` is set to `prod`.
+The `.env` file contains extra variables to manage the versions of code releases for the front and back end. Both the `API_VERSION` and `CLIENT_VERSION` take the value of the current version of code deployed. The `IS_STAGING` variable is set to `false`, `NODE_ENV` is set to `production`. `BOOT_MODE` should be `normal` unless a data import is required.
 
 ```
-NODE_ENV=prod
+NODE_ENV=production
+BOOT_MODE=normal
 IS_STAGING=false
 API_VERSION=1.0.7
 CLIENT_VERSION=3.1.7

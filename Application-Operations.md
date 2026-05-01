@@ -13,6 +13,12 @@ The environment variables in the current terminal shell needs to be updated so r
 export $(xargs < .env)
 ```
 
+or 
+
+```
+source .env
+```
+
 then bring the docker container stack down and up again (without destroying the database volume).
 
 ```
@@ -90,20 +96,48 @@ docker compose down -v
 
 ## Important! Updating the Production environment
 
-The production environment runs using tagged images of the client and server repositories. When an update is required, the `.env` file variables `CLIENT_VERSION` and `API_VERSION` must be updated with the new version number. Use `cat .env` to print out contents of the file to the terminal.
+The production environment runs using tagged images of the client and server repositories. When an update is required, the `.env` file variables `CLIENT_VERSION` and `API_VERSION` must be updated with the new version number. Use `cat .env` to print out contents of the file to the terminal. Use the inbuilt nano editor to open and edit the .env file on the server. 
+E.g.
 
 ```
 CLIENT_VERSION=3.1.7
 API_VERSION=1.0.4
 ```
 
-This is reflected in the names of the docker images in production, viewable by running 
+To applyany changed environment variables run 
 
 ```
-docker ps
+export $(xargs < .env)
 ```
+
+or 
+
+```
+source .env
+```
+
+The version number of the api and client containers is reflected in the names of the docker images used in production. Check by running `docker ps` in the terminal.
+
 
 ![docker-prod.png](Images/docker-prod.png)
+
+If the API or CLIENT version number isn't updated after a change in .env values, run the usual docker commands to force an update.
+
+```
+docker compose down
+dpcker compose up -d
+```
+## Create a tagged release for Production
+
+Go to the home page of the code repository. Click the `Tags` button to the right of the `branches` button. This takes you to a new release page. Click on the `release` button, then click `Draft a new release`. Create a new tag label by clicking on the `Tag : Select tag` dropdown menu. Type in a new value for the tag and then click `Create new tag` to save the tag. Tags use semantic versioning and should be created in the format of `x.x.x`
+
+E.g.
+
+```
+3.0.1
+```
+
+Add a release title to match the new tag label and any relevant notes. At the bottom of the page, click 'Publish release' to deploy a new tagged version of the code. On publish, GitHub actions run to copy the latest version of the code to the Azure registry.
 
 
 ## Update the Strapi admin password
