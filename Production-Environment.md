@@ -157,6 +157,10 @@ docker compose pull
 docker compose up -d --no-deps client
 ```
 
+
+
+
+
 The docker-compose.yml sets up 4 containers : nginx, client, api and database. Pgadmin is not set-up in production for greater security.
 
 Nginx handles the routing between the containers and external requests. It works with port 80 (http) and port 443 (https) for external connections. There are 2 networks created `api` and `public`. Nginx and api sit in both networks, client only in public, and database only in api network.

@@ -104,7 +104,7 @@ CLIENT_VERSION=3.1.7
 API_VERSION=1.0.4
 ```
 
-To applyany changed environment variables run 
+To apply any changed environment variables run 
 
 ```
 export $(xargs < .env)
@@ -131,11 +131,7 @@ dpcker compose up -d
 
 Go to the home page of the code repository. Click the `Tags` button to the right of the `branches` button. This takes you to a new release page. Click on the `release` button, then click `Draft a new release`. Create a new tag label by clicking on the `Tag : Select tag` dropdown menu. Type in a new value for the tag and then click `Create new tag` to save the tag. Tags use semantic versioning and should be created in the format of `x.x.x`
 
-E.g.
-
-```
-3.0.1
-```
+![tagged-release.png](Images/Tagged-release.png)
 
 Add a release title to match the new tag label and any relevant notes. At the bottom of the page, click 'Publish release' to deploy a new tagged version of the code. On publish, GitHub actions run to copy the latest version of the code to the Azure registry.
 
