@@ -142,6 +142,8 @@ networks:
 
 ### Docker commands
 
+Docker compose command `docker compose up -d`  must be preceeded by `sudo` or an authorisation error will be returned from the epraseregistry while attempting to pull new images.
+
 ```
 docker compose build
 docker compose up -d
