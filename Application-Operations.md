@@ -1,6 +1,6 @@
 ## Build a clean production environment (usually only done once a year)
 
-Various steps are needed to create a new version of the application. See [Clean-Build.md](Clean-Build.md). 
+Various steps are needed to create a new version of the application. See [Clean Build](https://github.com/NewcastleRSE/Vue-eprase/wiki/Clean-Build)
 
 Updating the production application requires pulling new images from the Docker hub. Make sure that you have the latest version of the client and Strapi as tagged releases in GitHub. Then update the .env file so that the API_VERSION and CLIENT_VERSION match the tags. 
 
