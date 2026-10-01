@@ -1,3 +1,12 @@
+## Build a clean production environment (usually only done once a year)
+
+Various steps are needed to create a new version of the application. See [Clean-Build.md](Clean-Build.md). 
+
+Updating the production application requires pulling new images from the Docker hub. Make sure that you have the latest version of the client and Strapi as tagged releases in GitHub. Then update the .env file so that the API_VERSION and CLIENT_VERSION match the tags. 
+
+Use `sudo nano .env` to open the file.
+
+
 ## Open and close the application
 
 ### Close the application to users, while keeping it open to admin
