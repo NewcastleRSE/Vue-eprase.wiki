@@ -40,6 +40,6 @@ docker ps
 Check to see if the strapi superadmin user has built correctly by accessing the Strapi back-end at : https://eprase.nuth.nhs.uk/admin/auth/login. The Strapi admin should load with a login screen.
 
 
-![pgadmin.png](Images/pgadmin.png)
+![strapi-login-screen.png](Images/strapi-login-screen.png)
 
 If a adminuser registration screen is shown, the superadmin user has not been built correctly.
