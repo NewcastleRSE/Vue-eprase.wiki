@@ -21,9 +21,9 @@ APP_OPEN has values `true|false`. If set to `false` a banner will be shown to in
 
 BOOT_MODE has values `normal|import|export`. A `normal` value indicates that the app is in basic running mode and is not open to import or export data. 
 
-### Rebuild the application with core system data
+### Build the application with minimal system data
 
-The environment variables CLIENT_VERSION and API_VERSION should be set to the latest tagged releases for the client and API code. BOOT_MODE should be set to `normal`.
+The environment variables CLIENT_VERSION and API_VERSION should be set to the latest tagged releases for the client and API code. BOOT_MODE should be set to `normal`. Use  the command `export $(xargs < .env)` to apply the environment variables, `printenv` to check.
 
 Bring the application up with: 
 
@@ -36,10 +36,22 @@ The `sudo` command is needed here so docker can authenticate against the eprase 
 ```
 docker ps
 ```
+#### Check that Strapi has built correctly
 
 Check to see if the strapi superadmin user has built correctly by accessing the Strapi back-end at : https://eprase.nuth.nhs.uk/admin/auth/login. The Strapi admin should load with a login screen.
 
-
 ![strapi-login-screen.png](Images/strapi-login-screen.png)
 
-If a adminuser registration screen is shown, the superadmin user has not been built correctly.
+If a full adminuser registration screen is shown, the superadmin user has not been built correctly, check the .env variables and rebuild the docker stack. 
+
+## Import the rest of the core system data
+
+Once the back end has been tested, the rest of the core application must be imported into Strapi. Import data from a clean Strapi back-up file (.tar.gz formatted file). Currently the only method of passing a clean import file is through a Teams account accessible on the NUTH laptop. Files dropped into a Teams shared folder can be downloaded onto the NUTH laptop file system and then transferred to nuth-vas353 via WinSCP. This will pass the import file from the local download folder to the user 'home' directory of nuth-vas353, where it will need to be moved (using the `mv` command) to the 'eprase' application directory. 
+
+Bring the stack down with `docker compose down` but without the `-v` flag to retain the data. Change the BOOT_MODE to `import` and apply the variables again. Bring the stack back up with `sudo docker compose up -d`. The containers should be running before a data import is attempted. Use the following command to import the data into the running database container.
+
+```
+docker exec -it api npm run strapi import -- -f /opt/app/database/eprase_clean_strapi_example.tar.gz
+```
+
+This should run successfully and import the rest of the core data. Now edit '.env' to set BOOT_MODE to `normal` again.  This ensures that the correct Strapi bootstrap logic runs on the next restart. At this point there should be a complete set of ePRaSE data in postgres, the reporter users should be created and permissions for all roles set. This can be checked by viewing data via the Strapi admin panel and also by visiting the live app registration page and checking to see if the institution selection dropdown menu is working correctly.
