@@ -3,8 +3,8 @@
 There are various steps needed to prepare the application for a new yearly launch.
 
 1. Take down the existing docker stack in production
-2. Rebuild the application with core system data
-3. Import any changes from the staging platform
+2. Rebuild the application with basic user/role data
+3. Add data from the staging platform with a clean Strapi import file
 4. Set the application to open 
 
 ###  Take down the existing docker stack
@@ -36,6 +36,11 @@ The `sudo` command is needed here so docker can authenticate against the eprase 
 ```
 docker ps
 ```
+
+NB `Docker` and `docker compose` are separate applications. Docker is an engine that builds and runs individual containers, while Docker Compose is a multi-container manager that lets you orchestrate and run complex applications with a single command.
+
+
+
 #### Check that Strapi has built correctly
 
 Check to see if the strapi superadmin user has built correctly by accessing the Strapi back-end at : https://eprase.nuth.nhs.uk/admin/auth/login. The Strapi admin should load with a login screen.
@@ -54,4 +59,4 @@ Bring the stack down with `docker compose down` but without the `-v` flag to ret
 docker exec -it api npm run strapi import -- -f /opt/app/database/eprase_clean_strapi_example.tar.gz
 ```
 
-This should run successfully and import the rest of the core data. Now edit '.env' to set BOOT_MODE to `normal` again.  This ensures that the correct Strapi bootstrap logic runs on the next restart. At this point there should be a complete set of ePRaSE data in postgres, the reporter users should be created and permissions for all roles set. This can be checked by viewing data via the Strapi admin panel and also by visiting the live app registration page and checking to see if the institution selection dropdown menu is working correctly.
+This should run successfully and import the rest of the core data. Now edit '.env' to set BOOT_MODE to `normal` again and set APP_OPEN to `true` to make it ready for a launch.  This ensures that the correct Strapi bootstrap logic runs on the next restart. At this point there should be a complete set of ePRaSE data in postgres, the reporter users should be created and permissions for all roles set. This can be checked by viewing data via the Strapi admin panel and also by visiting the live app registration page and checking to see if the institution selection dropdown menu is working correctly.
