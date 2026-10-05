@@ -1,6 +1,7 @@
 ## QA environment
 
-The QA or staging environment is a dedicated Azure VM `eprase-staging`, part of the eprase resource group. While deployment was previously automated via GitHub workflows, staging also now has manual deployment. See [System-Architecture.md](System-Architecture.md).
+The QA or staging environment is a dedicated Azure VM `eprase-staging`, part of the eprase resource group. While deployment was previously automated via GitHub workflows, staging also now has manual deployment. See [System-Architecture](https://github.com/NewcastleRSE/Vue-eprase/wiki/System-Architecture).
+
 
 
 Since the staging site has open internet access it has been necessary to clearly label the site as a test site only and provide a link to the real production site.
