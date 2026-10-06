@@ -35,7 +35,7 @@ Both the [vue-eprase](https://github.com/NewcastleRSE/Vue-eprase) and [epraseStr
 
 The build.yml files publish compressed code from the main branch to an Azure based container registry [epraseregistry.azurecr.io.](epraseregistry.azurecr.io.) part of the `eprase-resources` resource group. Untagged releases take the label 'latest' and have an associated digest which is specified in `VERSION: ${{ github.sha }}`.
 
-The build scripts use secrets held in the repository labelled `REGISTRY_USERNAME`,`REGISTRY_PASSWORD` and `REGISTRY_TOKEN`. These are from the Azure epraseregistry config. There are additional secrets `HOST`, `USERNAME` and `PRIVATE_KEY`. These relate to the staging server itself, as the garygrossgarten/github-action-ssh script is designed to execute acommands on a remote srver securely using SSH. `HOST` is the server IP and `USERNAME` is the account name used to connect to the server via SSH (in this case 'staginguser'). For more info about rhe SSH connection to staging see : [QA-Environment](https://github.com/NewcastleRSE/Vue-eprase/wiki/QA-Environment)
+The build scripts use secrets held in the repository labelled `REGISTRY_USERNAME`,`REGISTRY_PASSWORD` and `REGISTRY_TOKEN`. These are from the Azure epraseregistry config. There are additional secrets `HOST`, `USERNAME` and `PRIVATE_KEY`. These relate to the staging server itself, as the garygrossgarten/github-action-ssh script is designed to execute acommands on a remote server securely using SSH. `HOST` is the server IP and `USERNAME` is the account name used to connect to the server via SSH (in this case 'staginguser'). For more info about the SSH connection to staging see : [QA-Environment](https://github.com/NewcastleRSE/Vue-eprase/wiki/QA-Environment)
 
 
 Client version (build.yml)
