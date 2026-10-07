@@ -60,60 +60,47 @@ Both files contain sensitive content in the form of DB credentials and should be
 
 There also needs to be an .env file created at the containing directory root with the following environment variables set. Contact a member of the RSE Eprase team for example values. 
 
-```
-HOST=0.0.0.0
-PORT=1337
-# Change this according to how Strapi should boot (and which bootstrap logic should execute)
+# Change BOOT_MODE according to how Strapi should boot (and which bootstrap logic should execute)
 # Values are normal|import|export - normal being the default
-BOOT_MODE=normal
-NODE_ENV=development
-CLIENT_DOMAIN="http://localhost:8084"
-IS_STAGING=false
-APP_KEYS=""
-API_TOKEN_SALT=""
-ADMIN_JWT_SECRET=""
-TRANSFER_TOKEN_SALT=""
-JWT_SECRET=""
 # JWT lasts 4 hours
-JWT_LIFESPAN=14400
 # Sessions time out in 2 hours
-INACTIVITY_TIMEOUT=7200000
 # Sessions time out in 5 minutes for multi-user testing
-#INACTIVITY_TIMEOUT=300000
-# Refresh token (if used) last 7 days
-REFRESH_TOKEN_LIFESPAN=604800
-DATABASE_HOST=
-DATABASE_PORT=
-DATABASE_NAME=
-DATABASE_USERNAME=
-DATABASE_PASSWORD=
-DATABASE_SSL=
-# Only used if above value true
-DATABASE_SSL_KEY=tobemodified
-DATABASE_SSL_CERT=tobemodified
-DATABASE_SSL_CA=tobemodified
-DATABASE_SSL_CAPATH=tobemodified
-DATABASE_SSL_CIPHER=tobemodified
-DATABASE_SSL_REJECT_UNAUTHORIZED=tobemodified
-DATABASE_SCHEMA=public
-# Postgres
-POSTGRES_USER=
-POSTGRES_PASSWORD=
-POSTGRES_DB=
-# pgAdmini
-PGADMIN_DEFAULT_EMAIL=
-PGADMIN_DEFAULT_PASSWORD=
-PGADMIN_CONFIG_SERVER_MODE=
-PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED=
-# Open/close the tool
-APP_OPEN=true
-SUPERUSER_NAME=""
-SUPERUSER_EMAIL=
-SUPERUSER_USERNAME=
-SUPERUSER_PASSWORD=
-EDITOR1_PASSWORD=
-EDITOR2_PASSWORD=
-```
+# Refresh token (if used)
+
+| Setting | Value |
+| --- | --- | 
+| HOST | 0.0.0.0 |
+| PORT | 1337 |
+| BOOT_MODE | normal, import, or export |
+| NODE_ENV | development |
+| CLIENT_DOMAIN | http://localhost:8084 |
+| IS_STAGING | true on staging, false otherwise|
+| APP_KEYS,API_TOKEN_SALT, ADMIN_JWT_SECRET,TRANSFER_TOKEN_SALT, JWT_SECRET | unique strings|
+| JWT_LIFESPAN | 14400 |
+| INACTIVITY_TIMEOUT | 7200000 |
+| REFRESH_TOKEN_LIFESPAN | 604800 |
+| DATABASE_HOST | Postgres docker container name|
+| DATABASE_PORT | 5432 |
+| DATABASE_NAME, DATABASE_USERNAME, DATABASE_PASSWORD | Postgres details |
+| DATABASE_SSL | false |
+| # Only used if above value true | |
+| DATABASE_SSL_KEY, DATABASE_SSL_CERT, DATABASE_SSL_CA, DATABASE_SSL_CAPATH, DATABASE_SSL_CIPHER, DATABASE_SSL_REJECT_UNAUTHORIZED | currently unused settings|
+| DATABASE_SCHEMA | public |
+| # Postgres  | |
+| POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB  | Postgres details | 
+| PGADMIN_DEFAULT_EMAIL | pgadmin superuser email |
+| PGADMIN_DEFAULT_PASSWORD | pgadmin superuser password |
+| PGADMIN_CONFIG_SERVER_MODE | false |
+| PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED | false |
+| # Open/close the tool  ||
+| APP_OPEN | true or false |
+| SUPERUSER_NAME | Strapi superuser name (informal) |
+| SUPERUSER_EMAIL | Strapi superuser email |
+| SUPERUSER_USERNAME | Strapi superuser username |
+| SUPERUSER_PASSWORD | Strapi superuser password |
+| EDITOR1_PASSWORD | Strapi editor 1 password |
+| EDITOR2_PASSWORD | Strapi editor 2 password |
+
 
 ### Running the backend application
 
