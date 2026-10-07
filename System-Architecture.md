@@ -51,7 +51,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v5
       - name: Publish to Registry
         uses: elgohr/Publish-Docker-Github-Action@v5
         env:
@@ -65,11 +65,6 @@ jobs:
           buildargs: TARGET,VERSION
 
   release:
-    # Required for OIDC authentication with Azure
-    permissions:
-      id-token: write
-      contents: read
-
     needs: build
     runs-on: ubuntu-latest
     steps:
@@ -208,7 +203,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Publish to Registry
         uses: elgohr/Publish-Docker-Github-Action@v5
         env:
