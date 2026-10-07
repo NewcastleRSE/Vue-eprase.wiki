@@ -60,9 +60,10 @@ Both files contain sensitive content in the form of DB credentials and should be
 
 There also needs to be an .env file created at the containing directory root with the following environment variables set. Contact a member of the RSE Eprase team for example values. 
 
-#### Change BOOT_MODE according to how Strapi should boot (and which bootstrap logic should execute)
-#### Sessions time out in 2 hours
-#### Sessions time out in 5 minutes for multi-user testing
+#### NB
+- Change BOOT_MODE according to how Strapi should boot (and which bootstrap logic should execute)
+- Sessions time out in 2 hours
+- Sessions time out in 5 minutes for multi-user testing
 
 | Setting | Value |
 | --- | --- | 
