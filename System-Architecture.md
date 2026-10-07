@@ -76,7 +76,7 @@ jobs:
           username: ${{ secrets.USERNAME }}
           privateKey: ${{ secrets.PRIVATE_KEY}}
 
-      - name: Compose Pull
+      - name: Docker Pull
         uses: garygrossgarten/github-action-ssh@release
         with:
           command: |
