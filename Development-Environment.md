@@ -60,12 +60,9 @@ Both files contain sensitive content in the form of DB credentials and should be
 
 There also needs to be an .env file created at the containing directory root with the following environment variables set. Contact a member of the RSE Eprase team for example values. 
 
-# Change BOOT_MODE according to how Strapi should boot (and which bootstrap logic should execute)
-# Values are normal|import|export - normal being the default
-# JWT lasts 4 hours
-# Sessions time out in 2 hours
-# Sessions time out in 5 minutes for multi-user testing
-# Refresh token (if used)
+#### Change BOOT_MODE according to how Strapi should boot (and which bootstrap logic should execute)
+#### Sessions time out in 2 hours
+#### Sessions time out in 5 minutes for multi-user testing
 
 | Setting | Value |
 | --- | --- | 
@@ -76,6 +73,7 @@ There also needs to be an .env file created at the containing directory root wit
 | CLIENT_DOMAIN | http://localhost:8084 |
 | IS_STAGING | true on staging, false otherwise|
 | APP_KEYS,API_TOKEN_SALT, ADMIN_JWT_SECRET,TRANSFER_TOKEN_SALT, JWT_SECRET | unique strings|
+| # JWT lasts 4 hours |  |
 | JWT_LIFESPAN | 14400 |
 | INACTIVITY_TIMEOUT | 7200000 |
 | REFRESH_TOKEN_LIFESPAN | 604800 |
