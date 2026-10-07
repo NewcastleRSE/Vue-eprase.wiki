@@ -32,7 +32,7 @@ Jamie Coleman
 
 ### Domains
 
-The production version of Eprase is hosted under [https://eprase.nhs.net](https://eprase.nhs.net) and was previously hosted by a private provider with access to the primary NHS intranet (HSCN). Access was via soft tokens and SSH to the server. Hosting is now provided by Newcastle Hospitals NHS Foundation Trust (NUTH) IT service. The app is hosted on another protected network with a connection to HSCN. See [Production-Environment.md](Production-Environment.md).
+The production version of Eprase is at [https://eprase.nuth.nhs.net](https://eprase.nuth.nhs.net). Hosting is provided by Newcastle Hospitals NHS Foundation Trust (NUTH) IT service. See [Production-Environment.md](Production-Environment.md).
 
 Eprase also has a staging environment [https://eprase.ncldata.dev](https://eprase.ncldata.dev)
 This runs on an Azure VM. See  [QA Environment](https://github.com/NewcastleRSE/Vue-eprase/wiki/QA-Environment)
