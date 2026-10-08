@@ -18,16 +18,16 @@ For more information about accessing the production server (hosted by Newcastle 
 
 ## Eprase-registry
 
-When first setting up the Eprase application on a server, it may be necessary to authenticate the machine to the registry so that docker compose can pull new container images down. The password is available via the Azure registry access keys page.
+When first setting up the Eprase application on a server, it may be necessary to authenticate the machine to the registry so that docker compose can pull new container images down. The registry has recently been updated with a token as well as password. This can be used to login instead than at 
 
 ```
-docker login epraseregistry.azurecr.io -u epraseregistry -p <password>
+echo "<REGISTRY_TOKEN> " | docker login epraseregistry.azurecr.io -u "<REGISTRY_USERNAME>" --password-stdin
 
 ```
 
 The container registry has images for the client frontend and strapi backend applications, as well as images for the Postgres database (17:bullseye) and nginx (latest). New images are generated from the client and strapi code repositories and built by workflow files. These may be tagged as 'latest' and destined for use on the staging server, or as versioned releases for the production server. View the repositories by clicking on Services -> Repositories.
 
-These images are pulled from the registry by the staging and production environments using docker compose commands.
+These images are pulled from the registry by the staging and production environments using `docker compose` commands.
 
 
 
