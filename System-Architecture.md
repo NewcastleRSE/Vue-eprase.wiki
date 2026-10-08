@@ -5,6 +5,11 @@
 
 The application consists of a standard front-end Js (Vue) based application that queries a back-end API provided by Strapi. Strapi also has 'front-end' access through its administration panel. 
 
+Read about the client code base [Vue-Eprase-Repository](https://github.com/NewcastleRSE/Vue-eprase/wiki/Vue-Eprase-Repository).
+
+Read about the Strapi code base [EpraseStrapiStagingProd-Repository](https://github.com/NewcastleRSE/Vue-eprase/wiki/EpraseStrapiStagingProd-Repository)
+
+
 Staging Strapi access
 
 https://eprase.ncldata.dev/strapi/admin
@@ -20,7 +25,7 @@ Collection types are created through using the Content-Type builder and then dat
 
 Steph and Ellie have 'editor' roles in the system which allow them to enter data but not change table structures.
 
-The application can have data amended while in production if necessary, but due to Strapi's ability to alter tables on the fly, structural changes should be progressed through local development > staging environment -> production. If a totally clean system is needed for a tool luanch, read up on the [Clean-Build](https://github.com/NewcastleRSE/Vue-eprase/wiki/Clean-Build) instructions.
+The application can have data amended while in production if necessary, but due to Strapi's ability to alter tables on the fly, structural changes should be progressed through local development > staging environment -> production. If a totally clean system is needed for a tool launch, read up on the [Clean-Build](https://github.com/NewcastleRSE/Vue-eprase/wiki/Clean-Build) instructions.
 
 ## Deployment Overview
 
