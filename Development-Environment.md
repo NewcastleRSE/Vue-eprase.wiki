@@ -93,6 +93,7 @@ There also needs to be an .env file created at the containing directory root wit
 | PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED | false |
 | # Open/close the tool  ||
 | APP_OPEN | true or false |
+| # strapi credentials for superadmin and editor roles  | |
 | SUPERUSER_NAME | Strapi superuser name (informal) |
 | SUPERUSER_EMAIL | Strapi superuser email |
 | SUPERUSER_USERNAME | Strapi superuser username |
