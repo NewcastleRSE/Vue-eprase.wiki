@@ -20,7 +20,7 @@ The application can have data amended while in production if necessary, but due 
 
 Staging Strapi access : `https://eprase.ncldata.dev/strapi/admin`
 
-Production Strapi access : `https://eprase.nuth.nhs.uk/strapi`
+Production Strapi access : `https://eprase.nuth.nhs.uk/strapi/admin`
 
 ## Deployment Overview
 
