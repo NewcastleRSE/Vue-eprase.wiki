@@ -6,4 +6,4 @@
 6. [Production Environment](https://github.com/NewcastleRSE/Vue-eprase/wiki/Production-Environment)
 7. [Application Operations](https://github.com/NewcastleRSE/Vue-eprase/wiki/Application-Operations)
 8. [Database Operations](https://github.com/NewcastleRSE/Vue-eprase/wiki/Database-Operations)
-9. [API Testing] (https://github.com/NewcastleRSE/Vue-eprase/wiki/API-Test-Framework)
+9. [API Testing](https://github.com/NewcastleRSE/Vue-eprase/wiki/API-Test-Framework)
