@@ -25,7 +25,7 @@ Also, some of the relationship-heavy content types (e.g., assessments, patients)
 * **Internal Document Service:** Bypasses HTTP to directly execute and verify create, findMany, findOne, update, and delete against strapi.documents('api::<content>.<content>').
 
 ## Example Implementation
-To add full testing coverage for a new content type, `create tests/api/<type>.test.js`:
+To add full testing coverage for a new content type, create `tests/api/<type>.test.js`:
 
 ```javascript
 // tests/api/allergy.test.js
