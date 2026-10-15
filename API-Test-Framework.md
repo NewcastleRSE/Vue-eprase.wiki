@@ -8,7 +8,7 @@ We use **Jest** (what to run and whether it passes) in conjunction with **Supert
 
 The tests use an in-memory SQLite database (`:memory:`), which gets constructed according to the various content types schema when Strapi boots up in test mode (`tests/helpers/global-setup.js`) and destroyed at the end of the tests (`tests/helpers/global-teardown.js`).
 
-The tests are named after the Strapi content types they're testing, with a 'test.js' extension, and are stored in the tests/api directory. So there's `tests/api/allergy.test.js`, `tests/api/assessments.test.js`, etc.
+Tests are named after the Strapi content types they're testing, with a 'test.js' extension, and are stored in the tests/api directory. So there's `tests/api/allergy.test.js`, `tests/api/assessments.test.js`, etc. There's no consistent convention regarding the use of the singular or plural form of the content type, but the names don't matter much except they ought to indicate the purpose and must include the extension 'test.js'.
 
 Useful helper functions, e.g., that set permissions for a given content type or reset the database before each test suite (to avoid potential uniqueness violations), are in `tests/helpers/strapi.js`.
 
