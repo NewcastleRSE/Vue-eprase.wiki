@@ -129,23 +129,27 @@ The version number of the api and client containers is reflected in the names of
 
 ### Updating the production environment while the tool is open
 
-Extra caution is required if updates to the application are needed while the tool is in an 'open' period, (updates are usually restricted to urgent fixes). The application should be checked to see that no users are active while the update is attempted. The Strapi session manager shows if user are logged into the application. This can be checked a) by access to Strapi on the NUTH laptop b) interrogation of the Postres Db in the running container via terminal commands.
+Extra caution is required if updates to the application are needed while the tool is in an 'open' period, (updates are usually restricted to urgent fixes). The application should be checked to see that no users are active while the update is attempted. The Strapi session manager shows if user are logged into the application. This can be checked 
+
+a) by access to Strapi on the NUTH laptop 
+
+b) interrogation of the Postres Db in the running container via terminal commands.
 
 #### On the NUTH laptop
 
-Log in to Strapi on the laptop using a browser:  https://eprase.nuth.nhs/strapi/admin. Navigate to the session manager button on the left hand menu bar (under the content-type builder). Clicking the session manager button will show any active users either logged in and active, or logged in and idle in the system. Idle users are logged out automatically after 4 hours, but it should be assumed that even idle users might become active again.
+Log into Strapi on the NUTH laptop using a browser:  https://eprase.nuth.nhs/strapi/admin. Navigate to the session manager button on the left hand menu bar (under the content-type builder). Clicking the session manager button will show any active users either logged in and active, or logged in and idle in the system. Idle users are logged out automatically after 4 hours, but it should be assumed that even idle users might become active again.
 
 ![no-active-users.png](Images/no-active-users.png)
 
 #### Via the terminal
 
-Access production via the terminal (either on the NUTH laptop or via Beyond Trust). Use docker commands to query thr database running in a container. See [Database-Operations](https://github.com/NewcastleRSE/Vue-eprase/wiki/Database-Operations). Query records from the `magic_sessions` table to find if there are acive users. 
+Access production via the terminal (either on the NUTH laptop or via Beyond Trust). Use docker commands to query thr database running in a container. See [Database-Operations](https://github.com/NewcastleRSE/Vue-eprase/wiki/Database-Operations). Query records from the `magic_sessions` table to find if there are active users. 
 
 ```
 select ip_address, os_name, login_time, logout_time, last_active from magic_sessions where is_active
 ```
 
-Once it is confirmed that no users are in the application, an update can be done. See [Production-Enviroment](https://github.com/NewcastleRSE/Vue-eprase/wiki/Production-Environment).
+Once it is confirmed that no users are in the application, an update can be done. 
 
 ![docker-prod.png](Images/docker-prod.png)
 
