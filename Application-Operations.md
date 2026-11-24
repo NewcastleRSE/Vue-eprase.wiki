@@ -41,14 +41,14 @@ The same method is used to open the application again, i.e. set APP_OPEN to true
 
 ## Update the client to a new version
 
-To update the client version on staging or production without affecting the overall application (and database) it should be possible to bring down the client only. 
+To change the client version on staging or production without affecting the overall application (and database) it should be possible to update the client only. 
 
-The commands below pull an updated image from the image registry
+The commands below pull an updated image from the image registry (production). For staging use `docker pull epraseregistry.azurecr.io/eprase-client:latest`.
 
 ```
-docker compose stop client
-docker compose pull client
-docker compose start client
+docker pull epraseregistry.azurecr.io/eprase-client:<tag-number>
+docker compose pull
+docker compose up -d --no-deps client
 ```
 
 No change is needed to the .env while updating the staging client. The main environment variables used for version management are `CLIENT_VERSION` and `API_VERSION`, but on staging these are always just tagged as 'latest'.
@@ -135,14 +135,17 @@ Extra caution is required if updates to the application are needed while the too
 
 Log in to Strapi on the laptop using a browser:  https://eprase.nuth.nhs/strapi/admin. Navigate to the session manager button on the left hand menu bar (under the content-type builder). Clicking the session manager button will show any active users either logged in and active, or logged in and idle in the system. Idle users are logged out automatically after 4 hours, but it should be assumed that even idle users might become active again.
 
-![active-user.png](Images/active-user.png)
 ![no-active-users.png](Images/no-active-users.png)
 
 #### Via the terminal
 
-Access production via the terminal (either on the NUTH laptop or via Beyond Trust). Use docker commands to query thr database running in a container.See [Database-Operations](https://github.com/NewcastleRSE/Vue-eprase/wiki/Database-Operations). Get records from the sessions table.
+Access production via the terminal (either on the NUTH laptop or via Beyond Trust). Use docker commands to query thr database running in a container. See [Database-Operations](https://github.com/NewcastleRSE/Vue-eprase/wiki/Database-Operations). Query records from the `magic_sessions` table to find if there are acive users. 
 
-Once it is confirmed that no users are in the applciatiuon, an update can be done. See [Production-Enviroment](https://github.com/NewcastleRSE/Vue-eprase/wiki/Production-Environment).
+```
+select ip_address, os_name, login_time, logout_time, last_active from magic_sessions where is_active
+```
+
+Once it is confirmed that no users are in the application, an update can be done. See [Production-Enviroment](https://github.com/NewcastleRSE/Vue-eprase/wiki/Production-Environment).
 
 ![docker-prod.png](Images/docker-prod.png)
 
